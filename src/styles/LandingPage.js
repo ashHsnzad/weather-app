@@ -1,45 +1,52 @@
 import styled from "styled-components";
-const WrapperLandingPage = styled.section`
+const Wrapper = styled.section`
   display: flex;
   flex-direction: column;
-  justify-content: left;
+  justify-content: center;
   align-items: left;
-  width: var(--fixed-width);
+  width: 600px;
+  max-width: 90vw;
   margin: 3rem auto;
-  gap: 0.5rem;
+  gap: 1rem;
   position: relative;
+  h4,
   h5 {
-    font-size: 0.75rem;
-    margin-bottom: 0.5rem;
+    text-transform: uppercase;
   }
+
   .carts-container {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 1rem;
   }
   .recent-locations {
-    /* position: fixed; */
-    top: 15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: left;
+    align-items: space-between;
+    margin-top: 1rem;
   }
   .opaque {
     opacity: 50%;
   }
-  .map {
-    width: 500px;
-    max-width: 90vw;
-    height: 400px;
+
+  .map-container {
+    margin-top: 1rem;
+    background-color: white;
+    overflow: hidden;
+    border-radius: var(--borderRadius);
   }
-  .form {
-    border-radius: 6px;
-    input {
-      background-color: var(--white);
+  .map-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 2rem;
+    a {
+      &:hover {
+        color: var(--primary-500);
+      }
     }
   }
-  /* .auto-complete {
-    width: auto;
-    margin-top: 1rem;
-    border-radius: 5px;
-    z-index: 10;
-  } */
 `;
-export default WrapperLandingPage;
+export default Wrapper;

@@ -22,9 +22,8 @@ const Wrapper = styled.nav`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: var(--fixed-width);
-    max-width: 90vw;
-    display: flex;
+    width: var(--view-width);
+    max-width: var(--max-width);
   }
   .left-side {
     display: flex;
@@ -34,14 +33,22 @@ const Wrapper = styled.nav`
   .right-side {
     display: flex;
     align-items: center;
-    width: 300px;
+    gap: 2rem;
+    width: 500px;
   }
   .auto-complete {
     width: 300px;
-    /* margin-top: 1rem; */
 
     position: fixed;
     top: 2.9rem;
+  }
+
+  .menu-btn {
+    cursor: pointer;
+  }
+
+  .menu-btn.hide-btn{
+    visibility: none;
   }
 
   .logo {

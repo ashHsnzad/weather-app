@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createContext, useState, useContext, useEffect } from "react";
 import axios from "axios";
+import { nanoid } from "nanoid";
 
 const url = `https://api.weatherapi.com/v1/ip.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
@@ -8,7 +9,8 @@ export const AppContext = createContext();
 
 export const AppContextProvider = (props) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [currentData, setCurrentData] = useState(null);
+  const [currentPlace, setCurrentPlace] = useState(null);
+  const [units, setUnits] = useState("c")
   const [ipData, setIpData] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("ip")) ?? [];
@@ -17,7 +19,7 @@ export const AppContextProvider = (props) => {
     }
   });
 
-  console.log(currentData);
+  console.log(currentPlace);
   const [locations, setLocations] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("locations")) ?? [];
@@ -25,7 +27,12 @@ export const AppContextProvider = (props) => {
       return [];
     }
   });
-  const { data, isPending, isError, error } = useQuery({
+  const {
+    data,
+    isPending: ipIsPending,
+    isError: ipIsError,
+    error: ipError,
+  } = useQuery({
     queryKey: ["ip-location"],
     queryFn: async () => {
       const result = await axios(`${url}&q=auto:ip`);
@@ -63,6 +70,7 @@ export const AppContextProvider = (props) => {
           city: data.city,
           region: data.region,
           country: data.country_name,
+          id: nanoid(),
         },
       ]);
     }
@@ -78,12 +86,16 @@ export const AppContextProvider = (props) => {
   }, [locations]);
 
   console.log("locations:", locations);
+  // ************Error Handling*************//
 
-  if (error) {
-    axios.isAxiosError(error)
-      ? console.log(error?.response?.data?.error?.message)
-      : console.log(error);
+  if (ipError) {
+    axios.isAxiosError(ipError)
+      ? console.log(ipError?.response?.data?.error?.message)
+      : console.log(ipError);
   }
+
+  const ipErrorMessage =
+    ipError?.response?.data?.error?.message || "something went wrong";
 
   return (
     <AppContext.Provider
@@ -92,10 +104,15 @@ export const AppContextProvider = (props) => {
         setIsSidebarOpen,
         locations,
         setLocations,
-        currentData,
-        setCurrentData,
+        currentPlace,
+        setCurrentPlace,
         ipData,
         setIpData,
+        ipIsPending,
+        ipIsError,
+        ipErrorMessage,
+        units,
+        setUnits
       }}
     >
       {props.children}

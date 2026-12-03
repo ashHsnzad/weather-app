@@ -2,7 +2,7 @@ import styled from "styled-components";
 const Wrapper = styled.section`
   position: relative;
   width: 100%;
-  .drop-down {
+  .drop-down   {
     position: absolute;
     top: 100%;
     left: 0;

@@ -5,20 +5,21 @@ import Wrapper from "../styles/WeatherPageNavbar";
 import SearchForm from "./SearchForm";
 import Autocomplete from "./Autocomplete";
 import SearchQueryHook from "../SearchQueryHook";
-import logo from "../assets/vite.svg";
+import logo from "../assets/logo.svg";
+import { HiOutlineMenuAlt3 } from "react-icons/hi";
 
 // import { useQuery } from "@tanstack/react-query";
 // import axios from "axios";
 // import { HiOutlineMenuAlt3 } from "react-icons/hi";
 
 function WeatherPageNavbar() {
-  const { currentData } = useAppContext();
+  const { currentPlace, isSidebarOpen, setIsSidebarOpen } = useAppContext();
   const { searchQuery, setSearchQuery, queryData, queryErrorMessage } =
     SearchQueryHook();
   const { lat, lon, country, city } = useParams();
   const weatherPageUrl = `/${country}/${city}/${lat}/${lon}`;
 
-  if (!currentData) {
+  if (!currentPlace) {
     return (
       <Wrapper>
         <h4>loading...</h4>
@@ -37,13 +38,14 @@ function WeatherPageNavbar() {
             </NavLink>
             <NavLink className="summary" to={weatherPageUrl}>
               <h4>
-                {currentData.location.name}, {currentData.location.region} {""}
-                {currentData.current.temp_c}
+                {currentPlace.location.name}, {currentPlace.location.region}{" "}
+                {""}
+                {currentPlace.current.temp_c}
                 <sup>&deg;</sup>
                 <small>c</small>
                 <img
-                  src={currentData.current.condition.icon}
-                  alt="currentData.current.condition.text"
+                  src={currentPlace.current.condition.icon}
+                  alt="currentPlace.current.condition.text"
                 />
               </h4>
             </NavLink>
@@ -57,6 +59,12 @@ function WeatherPageNavbar() {
             <div className="auto-complete">
               <Autocomplete fetchedPlaces={queryData} />
             </div>
+            <button
+              className={`menu-btn${isSidebarOpen ? "hide-btn" : ""}`}
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            >
+              <HiOutlineMenuAlt3 />
+            </button>
           </div>
         </div>
       </section>

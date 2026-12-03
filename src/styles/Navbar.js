@@ -1,11 +1,15 @@
 import styled from "styled-components";
 
 const WrapperNavbar = styled.nav`
-  background-color: var(--matte-black);
+  position: sticky;
+  top: 0;
+  z-index: 20000;
+  margin-bottom: 3rem;
+  background-color: black;
   color: var(--white);
   display: flex;
   justify-content: center;
-  height: 5rem;
+  height: 4rem;
   .nav-center {
     width: var(--view-width);
     max-width: var(--max-width);
@@ -20,15 +24,23 @@ const WrapperNavbar = styled.nav`
     align-items: center;
     gap: 0.5rem;
   }
+  .nav-logo svg {
+    fill: #e7ffb3;
+    width: 3rem;
+    height: 4rem;
+  }
   .logo-img {
     height: 1rem;
   }
+
   .logo {
     font-size: 1.3rem;
   }
   .menu-btn {
-    display: none;
     cursor: pointer;
+  }
+  .menu-btn.hide-btn {
+    visibility: none;
   }
   .nav-links {
     display: flex;
@@ -47,13 +59,13 @@ const WrapperNavbar = styled.nav`
     color: white;
   }
 
-  @media screen and (max-width: 768px) {
+  /* @media screen and (max-width: 768px) {
     .menu-btn {
       display: block;
     }
     .nav-links {
       display: none;
     }
-  }
+  } */
 `;
 export default WrapperNavbar;

@@ -1,12 +1,13 @@
 import SearchForm from "../components/SearchForm";
 import WeatherCart from "../components/WeatherCart";
-import WrapperLandingPage from "../styles/LandingPage";
+import Wrapper from "../styles/LandingPage";
 import Map from "../components/Map";
 import { useAppContext } from "../AppContext";
 import SearchQueryHook from "../SearchQueryHook";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { nanoid } from "nanoid";
+import { Link } from "react-router";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
@@ -67,52 +68,50 @@ function LandingPage() {
     weatherError?.response?.data?.error?.message || "something went wrong";
   if (weatherPending) {
     return (
-      <WrapperLandingPage>
+      <Wrapper>
         <SearchForm />
         {
           <section>
             <h5>Loading ...</h5>
           </section>
         }
-      </WrapperLandingPage>
+      </Wrapper>
     );
   }
   if (weatherIsError) {
     return (
-      <WrapperLandingPage>
+      <Wrapper>
         <SearchForm />
         <section>
           <h5>there was an error:</h5>
           <p>{weatherErrorMessage}</p>
         </section>
-      </WrapperLandingPage>
+      </Wrapper>
     );
   }
 
   if (locations.length < 1) {
     return (
-      <WrapperLandingPage>
+      <Wrapper>
         <SearchForm />
         <section>
           <h5>We Couldn't grab your location</h5>
           <p>Please search for a region</p>
         </section>
-      </WrapperLandingPage>
+      </Wrapper>
     );
   }
-  const currentCountry = weatherData[0].location.country.toUpperCase();
+  const { country, city, lat, lon } = locations[0];
   return (
-    <WrapperLandingPage>
+    <Wrapper>
       <SearchForm
         setSearchQuery={setSearchQuery}
         queryData={queryData}
         searchQuery={searchQuery}
-        className="form"
       />
-      {/* <Autocomplete fetchedPlaces={queryData} className="auto-complete" /> */}
-      <div className="recent-locations">
-        <h5>RECENT LOCATIONS:</h5>
-        <section className="carts-container">
+      <section className="recent-locations">
+        <h5>recent locations</h5>
+        <div className="carts-container">
           {weatherData.map((data, i) => (
             <WeatherCart
               icon={data.current.condition.icon}
@@ -128,17 +127,18 @@ function LandingPage() {
               key={nanoid()}
             />
           ))}
-        </section>
-      </div>
-      <section className="map">
-        <div className="map-title">
-          <h4>{currentCountry} WEATHER RADAR</h4>
-        </div>
-        <div className="map">
-          <Map />
         </div>
       </section>
-    </WrapperLandingPage>
+      <section className="map-container">
+        <div className="map-title">
+          <h4>{country} weather radar</h4>
+          <Link to={`/${country}/${city}/${lat}/${lon}/weather-radar`}>
+            <h5>see more</h5>
+          </Link>
+        </div>
+        <Map />
+      </section>
+    </Wrapper>
   );
 }
 export default LandingPage;

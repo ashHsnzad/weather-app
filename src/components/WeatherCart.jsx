@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useAppContext } from "../AppContext";
+import Wrapper from "../styles/WeatherCart";
 function WeatherCart({
   icon,
   text,
@@ -31,28 +32,34 @@ function WeatherCart({
 
   console.log(locations);
   return (
-    <Link
-      to={`/${country}/${city}/${lat}/${lon}`}
-      onClick={() => reOrder(index, 0, locations)}
-    >
-      <div>
-        <h4>{city}</h4>
-        <p>{country}</p>
-        <div>
-          <img src={icon} alt="weather icon" />
-          <span>
-            {currTempC}
-            <sup>&deg;</sup>
-            <small>c</small>
-          </span>
+    <Wrapper>
+      <Link
+        to={`/${country}/${city}/${lat}/${lon}`}
+        onClick={() => reOrder(index, 0, locations)}
+      >
+        <div className="weather-cart">
+          <h3>{city}</h3>
+          <p>{country}</p>
+          <div>
+            <img src={icon} alt={text} />
+            <div className="temp">
+              <h2>{currTempC}</h2>
+              <div className="degree">
+                <sup>&deg;</sup>
+                <small>c</small>
+              </div>
+            </div>
+          </div>
+          <div className="real-feel">
+            <p>RealFeel {feelsLikeC}</p>
+            <div className="degree">
+              <sup>&deg;</sup>
+              <small>c</small>
+            </div>
+          </div>
         </div>
-        <p>
-          RealFeel {feelsLikeC}
-          <sup>&deg;</sup>
-          <small>c</small>
-        </p>
-      </div>
-    </Link>
+      </Link>
+    </Wrapper>
   );
 }
 export default WeatherCart;

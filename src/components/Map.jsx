@@ -40,7 +40,7 @@ function Map() {
 
   return (
     <Wrapper>
-      <div className="map">
+      
         <MapContainer
           center={positionArray}
           zoom={7}
@@ -64,7 +64,7 @@ function Map() {
 
           <Marker position={positionArray}></Marker>
         </MapContainer>
-      </div>
+      
     </Wrapper>
   );
 }
