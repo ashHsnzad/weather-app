@@ -8,6 +8,9 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { nanoid } from "nanoid";
 import { Link } from "react-router";
+import { HiArrowRight } from "react-icons/hi2";
+import { FadeLoader } from "react-spinners";
+import bug from "../assets/bug2.svg"
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
@@ -71,8 +74,8 @@ function LandingPage() {
       <Wrapper>
         <SearchForm />
         {
-          <section>
-            <h5>Loading ...</h5>
+          <section className="loader">
+            <FadeLoader color="#36afd7b1" />
           </section>
         }
       </Wrapper>
@@ -82,21 +85,22 @@ function LandingPage() {
     return (
       <Wrapper>
         <SearchForm />
-        <section>
-          <h5>there was an error:</h5>
-          <p>{weatherErrorMessage}</p>
+        <section className="error">
+          <h2>there was an error:</h2>
+          <h3>{weatherErrorMessage}</h3>
+          <img src={bug} alt="bug-image"/>
         </section>
       </Wrapper>
     );
   }
 
-  if (locations.length < 1) {
+  if (weatherIsError && locations.length < 1) {
     return (
       <Wrapper>
         <SearchForm />
-        <section>
-          <h5>We Couldn't grab your location</h5>
-          <p>Please search for a region</p>
+        <section className="error">
+          <h3>We Couldn't grab your location</h3>
+          <h4>Please search for a region</h4>
         </section>
       </Wrapper>
     );
@@ -132,11 +136,17 @@ function LandingPage() {
       <section className="map-container">
         <div className="map-title">
           <h4>{country} weather radar</h4>
-          <Link to={`/${country}/${city}/${lat}/${lon}/weather-radar`}>
+          <Link
+            to={`/${country}/${city}/${lat}/${lon}/weather-radar`}
+            className="see-more"
+          >
             <h5>see more</h5>
+            <HiArrowRight />
           </Link>
         </div>
-        <Map />
+        <div className="map-link">
+          <Map link={`/${country}/${city}/${lat}/${lon}/weather-radar`} />
+        </div>
       </section>
     </Wrapper>
   );

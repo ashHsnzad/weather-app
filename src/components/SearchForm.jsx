@@ -59,6 +59,7 @@ function SearchForm({ setSearchQuery, queryData, searchQuery }) {
           onChange={handleChange}
           value={searchQuery ?? ""}
           name="search"
+          autoComplete="off"
         />
       </form>
       <section className="drop-down">

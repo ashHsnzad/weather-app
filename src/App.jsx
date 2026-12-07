@@ -10,7 +10,6 @@ import {
   Radar,
   HourlyForecast,
   ThreeDayForecast,
-  AirQuality,
   EachLocationLayout,
 } from "./pages/index";
 
@@ -46,10 +45,6 @@ function App() {
         {
           path: "weather-radar",
           Component: Radar,
-        },
-        {
-          path: "air-quality",
-          Component: AirQuality,
         },
         { path: "*", element: <h1>Route not found</h1> },
       ],

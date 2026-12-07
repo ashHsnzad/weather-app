@@ -13,6 +13,9 @@ const Wrapper = styled.article`
     border-radius: var(--borderRadius);
     background-color: var(--white);
   }
+  .map {
+    cursor: grab;
+  }
   .map-title {
     display: flex;
     justify-content: space-between;

@@ -1,5 +1,10 @@
 import Wrapper_TodaySummary from "../styles/TodaySummary";
+import { useAppContext } from "../AppContext";
 function TodaySummary({ data }) {
+  const {units} = useAppContext();
+  const {forecastday} = data.forecast;
+  const maxTemp = units === "c" ? forecastday[0].day.maxtemp_c : forecastday[0].day.maxtemp_f;
+  const minTemp = units === "c" ? forecastday[0].day.mintemp_c : forecastday[0].day.mintemp_f;
   return (
     <Wrapper_TodaySummary className="today">
       <div className="today-title">
@@ -8,24 +13,24 @@ function TodaySummary({ data }) {
       </div>
       <div className="today-high-low">
         <div className="today-high">
-          <img src={data.forecast.forecastday[0].hour[13].condition.icon} />
+          <img src={forecastday[0].hour[13].condition.icon} />
           <h4>
-            Today: {data.forecast.forecastday[0].hour[13].condition.text}
+            Today: {forecastday[0].hour[13].condition.text}
             <span>
-              High: {data.forecast.forecastday[0].day.maxtemp_c}
+              High: {maxTemp}
               <sup>&deg;</sup>
-              <small>c</small>
+              <small>{units}</small>
             </span>
           </h4>
         </div>
         <div className="today-low">
-          <img src={data.forecast.forecastday[0].hour[23].condition.icon} />
+          <img src={forecastday[0].hour[23].condition.icon} />
           <h4>
-            Tonight: {data.forecast.forecastday[0].hour[23].condition.text}
+            Tonight: {forecastday[0].hour[23].condition.text}
             <span>
-              Low: {data.forecast.forecastday[0].day.mintemp_c}
+              Low: {minTemp}
               <sup>&deg;</sup>
-              <small>c</small>
+              <small>{units}</small>
             </span>
           </h4>
         </div>

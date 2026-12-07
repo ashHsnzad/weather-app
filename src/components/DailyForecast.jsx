@@ -1,19 +1,26 @@
 import Wrapper from "../styles/DailyForecast";
 import { FaDroplet } from "react-icons/fa6";
+import { useAppContext } from "../AppContext";
 function DailyForecast({ forecast }) {
+  const { units } = useAppContext();
   return (
     <Wrapper>
       <div className="daily-title">
         <h4>3-day weather forecast</h4>
       </div>
       <section className="daily-forecast">
-        {forecast.map((day) => {
-          const date = new Date(day.date_epoch * 1000);
-          const dayOfTheWeek = date.toLocaleDateString("en-US", {
-            weekday: "long",
-          }).slice(0, 3);
+        {forecast.map((eachDay) => {
+          const date = new Date(eachDay.date_epoch * 1000);
+          const dayOfTheWeek = date
+            .toLocaleDateString("en-US", {
+              weekday: "long",
+            })
+            .slice(0, 3);
 
-          const dayAndMonth = `${day.date.split("-")[1]}/${day.date.split("-")[2]}`;
+          const dayAndMonth = `${eachDay.date.split("-")[1]}/${eachDay.date.split("-")[2]}`;
+          const { mintemp_c, mintemp_f, maxtemp_c, maxtemp_f } = eachDay.day;
+          const maxTemp = units === "c" ? maxtemp_c : maxtemp_f;
+          const minTemp = units === "c" ? mintemp_c : mintemp_f;
           return (
             <div className="each-day">
               <div className="dateAndOverall">
@@ -23,19 +30,19 @@ function DailyForecast({ forecast }) {
                 </div>
                 <div className="overall">
                   <img
-                    src={day.day.condition.icon}
-                    alt={day.day.condition.text}
+                    src={eachDay.day.condition.icon}
+                    alt={eachDay.day.condition.text}
                   />
                   <div className="high-low">
                     <h3>
-                      {day.day.maxtemp_c}
+                      {maxTemp}
                       <sup>&deg;</sup>
-                      <small>c</small>
+                      <small>{units}</small>
                     </h3>
                     <h5>
-                      {day.day.mintemp_c}
+                      {minTemp}
                       <sup>&deg;</sup>
-                      <small>c</small>
+                      <small>{units}</small>
                     </h5>
                   </div>
                 </div>
@@ -46,26 +53,26 @@ function DailyForecast({ forecast }) {
                     <h5>Morning:</h5>
                     <span>
                       <img
-                        src={day.hour[11].condition.icon}
-                        alt={day.hour[11].condition.text}
+                        src={eachDay.hour[11].condition.icon}
+                        alt={eachDay.hour[11].condition.text}
                       />
-                      {day.hour[11].condition.text}
+                      {eachDay.hour[11].condition.text}
                     </span>
                   </div>
                   <div className="night">
                     <h5>Night:</h5>
                     <span>
                       <img
-                        src={day.hour[23].condition.icon}
-                        alt={day.hour[23].condition.text}
+                        src={eachDay.hour[23].condition.icon}
+                        alt={eachDay.hour[23].condition.text}
                       />
-                      {day.hour[23].condition.text}
+                      {eachDay.hour[23].condition.text}
                     </span>
                   </div>
                 </div>
                 <div className="precipitationChance">
                   <span>
-                    {day.day.daily_chance_of_rain}% <FaDroplet />
+                    {eachDay.day.daily_chance_of_rain}% <FaDroplet />
                   </span>
                 </div>
               </div>

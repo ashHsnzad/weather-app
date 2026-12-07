@@ -1,10 +1,29 @@
 import { FaDroplet } from "react-icons/fa6";
 import { VscWarning } from "react-icons/vsc";
 import Wrapper from "../styles/DailyCard";
+import { useAppContext } from "../AppContext";
 function DailyCard({ dayData, alerts }) {
-  const { avgtemp_c, avgtemp_f, avghumidity, wind_mph, maxwind_kph, uv } =
-    dayData.day;
-  console.log(uv);
+  const { units } = useAppContext();
+  const {
+    avgtemp_c,
+    avgtemp_f,
+    avghumidity,
+    maxwind_mph,
+    maxwind_kph,
+    uv,
+    maxtemp_c,
+    maxtemp_f,
+    mintemp_c,
+    mintemp_f,
+    condition,
+    daily_chance_of_rain,
+  } = dayData.day;
+  const avgTemp = units === "c" ? avgtemp_c : avgtemp_f;
+  const maxTemp = units === "c" ? maxtemp_c : maxtemp_f;
+  const minTemp = units === "c" ? mintemp_c : mintemp_f;
+  const maxWindSpeed =
+    units === "c" ? `${maxwind_kph} kph` : `${maxwind_mph} mph`;
+
   const dayAndMonth = `${dayData.date.split("-")[1]}/${dayData.date.split("-")[2]}`;
   const date = new Date(dayData.date);
   const dayOfTheWeek = date.toLocaleDateString("en-US", {
@@ -32,31 +51,28 @@ function DailyCard({ dayData, alerts }) {
             <span>{dayAndMonth}</span>
           </div>
           <div className="overall">
-            <img
-              src={dayData.day.condition.icon}
-              alt={dayData.day.condition.text}
-            />
+            <img src={condition.icon} alt={condition.text} />
             <div className="high-low">
               <h3>
-                {dayData.day.maxtemp_c}
+                {maxTemp}
                 <sup>&deg;</sup>
-                <small>c</small>
+                <small>{units}</small>
               </h3>
               <h5>
-                {dayData.day.mintemp_c}
+                {minTemp}
                 <sup>&deg;</sup>
-                <small>c</small>
+                <small>{units}</small>
               </h5>
             </div>
           </div>
         </div>
         <div className="precipitation">
           <span>
-            <FaDroplet /> {dayData.day.daily_chance_of_rain}%
+            <FaDroplet /> {daily_chance_of_rain}%
           </span>
         </div>
       </section>
-      <h3>{dayData.day.condition.text}</h3>
+      <h3>{condition.text}</h3>
 
       {alerts.length > 0 && alertDate && (
         <section className="alert">
@@ -110,9 +126,9 @@ function DailyCard({ dayData, alerts }) {
         <div>
           <h4>average temperature</h4>
           <h4>
-            {avgtemp_c}
+            {avgTemp}
             <sup>&deg;</sup>
-            <small>c</small>
+            <small>{units}</small>
           </h4>
         </div>
         <div>
@@ -121,7 +137,7 @@ function DailyCard({ dayData, alerts }) {
         </div>
         <div>
           <h4>wind</h4>
-          <h4>{maxwind_kph} km/h</h4>
+          <h4>{maxWindSpeed}</h4>
         </div>
         <div>
           <h4>UV index</h4>

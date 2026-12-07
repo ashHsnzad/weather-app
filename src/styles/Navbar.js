@@ -10,6 +10,10 @@ const WrapperNavbar = styled.nav`
   display: flex;
   justify-content: center;
   height: 4rem;
+  transition: background-color 0.3s ease;
+  &.scrolled {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
   .nav-center {
     width: var(--view-width);
     max-width: var(--max-width);

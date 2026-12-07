@@ -40,7 +40,7 @@ function Sidebar() {
           <div className="units">
             <h4>Units</h4>
             <select defaultValue="c" onChange={(e) => setUnits(e.target.value)}>
-              <option value="f">
+              <option value="F">
                 <h5>Imperial &#40;&deg;F, M/ph, In&#41;</h5>
               </option>
               <option value="c">

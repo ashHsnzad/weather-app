@@ -1,12 +1,13 @@
 import styled from "styled-components";
 const Wrapper = styled.section`
   background-color: rgba(64, 71, 92, 0.32);
-
-  /* backdrop-filter: blur(20px); */
   a {
     color: white;
   }
   border-radius: 6px;
+  .weather-cart-rectangular {
+    display: none;
+  }
   .weather-cart {
     padding-block: 1rem;
     padding-left: 0.8rem;
@@ -49,18 +50,28 @@ const Wrapper = styled.section`
     }
   }
 
-  /* .degree {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-left: 3px;
-    
-  } */
-
-  /* small {
-    font-size: 0.5rem;
-  } */
+  @media (max-width: 786px) {
+    .weather-cart {
+      display: none;
+    }
+    .weather-cart-rectangular {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.8rem;
+      div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        img {
+          height: 3rem;
+        }
+      }
+    }
+    .temp h3 {
+      font-weight: 400;
+    }
+  }
 `;
 
 export default Wrapper;

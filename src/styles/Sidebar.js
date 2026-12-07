@@ -84,6 +84,9 @@ const Wrapper = styled.aside`
     h4 {
       margin-bottom: 0.2rem;
     }
+    select {
+      cursor: pointer;
+    }
   }
   .current-location {
     padding: 1rem 1.5rem;

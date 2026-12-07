@@ -3,8 +3,10 @@ import { IoArrowForward } from "react-icons/io5";
 import { IoArrowBack } from "react-icons/io5";
 import { FaDroplet } from "react-icons/fa6";
 import CarouselWrapper from "../styles/Carousel";
+import { useAppContext } from "../AppContext";
 
 function Carousel({ firstTwoDays, currentTime }) {
+  const { units } = useAppContext();
   const [indexes, setIndexes] = useState(
     Array.from({ length: 8 }, (value, index) => index),
   );
@@ -50,16 +52,17 @@ function Carousel({ firstTwoDays, currentTime }) {
               condition: { icon, text },
               chance_of_rain,
             } = nextHour;
+            const temp = units === "c" ? temp_c : temp_f;
             if (indexes.includes(i))
               return (
                 <div key={time_epoch} className="each-hour">
                   {time.split(" ")[1]}
                   <img src={icon} alt={text} />
                   <span className="temp">
-                    {temp_c}
+                    {temp}
                     <sup>&deg;</sup>
-                    <small>c</small>
-                  </span >
+                    <small>{units}</small>
+                  </span>
                   <span className="precipitation">
                     <FaDroplet />
                     {chance_of_rain}%

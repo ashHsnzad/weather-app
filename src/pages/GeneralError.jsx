@@ -1,6 +1,6 @@
 import { useRouteError, Link } from "react-router";
 import error404 from "../assets/error404.svg";
-import otherErrors from "../assets/bug.svg";
+import bug from "../assets/bug2.svg";
 import { IoReturnUpBackSharp } from "react-icons/io5";
 import WrapperGeneralError from "../styles/GeneralError";
 
@@ -26,7 +26,7 @@ function GeneralError() {
             <IoReturnUpBackSharp />
             <Link to="/">back home</Link>
           </div>
-          <img src={otherErrors} alt="error" />
+          <img src={bug} alt="error" />
         </div>
       )}
     </WrapperGeneralError>

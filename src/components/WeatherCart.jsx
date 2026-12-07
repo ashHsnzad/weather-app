@@ -14,7 +14,7 @@ function WeatherCart({
   lon,
   lastThreeLocations,
 }) {
-  const { locations, setLocations } = useAppContext();
+  const { locations, setLocations, units } = useAppContext();
   // console.log("lat:", lat);
   // console.log("lon:", lon);
   const index = locations.findIndex(
@@ -31,6 +31,8 @@ function WeatherCart({
   };
 
   console.log(locations);
+  const currTemp = units === "c" ? currTempC : currTempF;
+  const feelsLike = units === "c" ? feelsLikeC : feelsLikeF;
   return (
     <Wrapper>
       <Link
@@ -43,18 +45,33 @@ function WeatherCart({
           <div>
             <img src={icon} alt={text} />
             <div className="temp">
-              <h2>{currTempC}</h2>
+              <h2>{currTemp}</h2>
               <div className="degree">
                 <sup>&deg;</sup>
-                <small>c</small>
+                <small>{units}</small>
               </div>
             </div>
           </div>
           <div className="real-feel">
-            <p>RealFeel {feelsLikeC}</p>
+            <p>RealFeel {feelsLike}</p>
             <div className="degree">
               <sup>&deg;</sup>
-              <small>c</small>
+              <small>{units}</small>
+            </div>
+          </div>
+        </div>
+        <div className="weather-cart-rectangular">
+          <p>
+            {city}, {country}{" "}
+          </p>
+          <div>
+            <img src={icon} alt={text} />
+            <div className="temp">
+              <h3>{currTemp}</h3>
+              <div className="degree">
+                <sup>&deg;</sup>
+                <small>{units}</small>
+              </div>
             </div>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import Wrapper_CurrentWeather from "../styles/CurrentWeather";
+import { useAppContext } from "../AppContext";
 import { Link } from "react-router";
 function CurrentWeather({ data }) {
+  const { units } = useAppContext();
   const usEpaIndex = data.air_quality["us-epa-index"];
   let airQuality;
 
@@ -37,6 +39,10 @@ function CurrentWeather({ data }) {
 
   const airQualityColor = airQualityColors[airQuality] ?? "black";
 
+  const temp = units === "c" ? data.temp_c : data.temp_f;
+  const feelsLike = units === "c" ? data.feelslike_c : data.feelsLike_f;
+  const windSpeed = units === "c" ? `${data.wind_kph}kph` : `${data.wind_mph}mph`;
+
   return (
     <Wrapper_CurrentWeather>
       <div className="current-title">
@@ -49,14 +55,14 @@ function CurrentWeather({ data }) {
             <img src={data.condition.icon} alt={data.condition.text} />
             <div>
               <h2>
-                {data.temp_c}
+                {temp}
                 <sup>&deg;</sup>
-                <small>c</small>
+                <small>{units}</small>
               </h2>
               <h3>
-                ReelFeel {data.feelslike_c}
+                ReelFeel {feelsLike}
                 <sup>&deg;</sup>
-                <small>c</small>
+                <small>{units}</small>
               </h3>
             </div>
           </div>
@@ -67,7 +73,7 @@ function CurrentWeather({ data }) {
         <div className="wind-aqi">
           <div>
             <h4>Wind:</h4>
-            <p>{data.wind_mph}mph</p>
+            <p>{windSpeed}</p>
           </div>
           <div>
             <h4>Humidity:</h4>

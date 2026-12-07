@@ -8,12 +8,9 @@ import SearchQueryHook from "../SearchQueryHook";
 import logo from "../assets/logo.svg";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 
-// import { useQuery } from "@tanstack/react-query";
-// import axios from "axios";
-// import { HiOutlineMenuAlt3 } from "react-icons/hi";
 
 function WeatherPageNavbar() {
-  const { currentPlace, isSidebarOpen, setIsSidebarOpen } = useAppContext();
+  const { currentPlace, isSidebarOpen, setIsSidebarOpen, units } = useAppContext();
   const { searchQuery, setSearchQuery, queryData, queryErrorMessage } =
     SearchQueryHook();
   const { lat, lon, country, city } = useParams();
@@ -40,12 +37,12 @@ function WeatherPageNavbar() {
               <h4>
                 {currentPlace.location.name}, {currentPlace.location.region}{" "}
                 {""}
-                {currentPlace.current.temp_c}
+                ({units==="c" ? currentPlace.current.temp_c : currentPlace.current.temp_f })
                 <sup>&deg;</sup>
-                <small>c</small>
+                <small>{units}</small>
                 <img
                   src={currentPlace.current.condition.icon}
-                  alt="currentPlace.current.condition.text"
+                  alt={currentPlace.current.condition.text}
                 />
               </h4>
             </NavLink>

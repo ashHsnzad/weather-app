@@ -8,7 +8,7 @@ import { nanoid } from "nanoid";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 function RecentSearches() {
-  const { locations, setLocations } = useAppContext();
+  const { locations, setLocations, units } = useAppContext();
   const uniqueLocations = locations.filter(
     (location, index, arr) =>
       arr.findIndex(
@@ -40,17 +40,6 @@ function RecentSearches() {
     staleTime: 20 * 60 * 1000,
   });
 
-  // const index = locations.findIndex(
-  //   (loc) => loc.lat === data?.location?.lat && loc.lon === data?.location?.lon,
-  // );
-
-  // const reOrder = (fromIndex, toIndex, arr) => {
-  //   const newArr = [...arr];
-  //   const [clicked] = newArr.splice(fromIndex, 1);
-  //   newArr.splice(toIndex, 0, clicked);
-  //   setLocations(newArr);
-  // };
-
   const handleClick = (locationData) =>
     setLocations((prev) => [locationData, ...prev]);
   const handleMouseDown = (e) => {
@@ -63,7 +52,7 @@ function RecentSearches() {
         const { localtime_epoch, name, country, region, lat, lon } =
           searched.location;
         const { icon, text } = searched.current.condition;
-        const { temp_c, temp_h } = searched.current;
+        const { temp_c, temp_f } = searched.current;
         return (
           <Link
             to={`/${country}/${name}/${lat}/${lon}`}
@@ -88,9 +77,9 @@ function RecentSearches() {
               </div>
               <img src={icon} alt={text} />
               <h3>
-                {temp_c}
+                {units === "c" ? temp_c : temp_f}
                 <sup>&deg;</sup>
-                <small>c</small>
+                <small>{units}</small>
               </h3>
             </div>
           </Link>
