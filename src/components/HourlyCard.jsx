@@ -36,7 +36,7 @@ function HourlyCard({ hour, activeId, toggleCard }) {
     pressure_in,
     wetbulb_c,
     wetbulb_f,
-    cloud
+    cloud,
   } = hour;
   const temp = units === "c" ? temp_c : temp_f;
   const feelsLike = units === "c" ? feelslike_c : feelslike_f;
@@ -50,7 +50,7 @@ function HourlyCard({ hour, activeId, toggleCard }) {
   const wetbulb = units === "c" ? wetbulb_c : wetbulb_f;
 
   return (
-    <Wrapper onClick={() => toggleCard(id)}>
+    <Wrapper onClick={() => toggleCard(id)} id={id}>
       <section className="hour-summary">
         <div className="left-side">
           <h4>{time.split(" ")[1].split(":")[0]}</h4>

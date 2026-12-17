@@ -4,10 +4,15 @@ const WrapperWeatherPage = styled.article`
   display: flex;
   flex-direction: column;
   max-width: var(--max-width);
-  margin: 0 auto 3rem;
+  margin: 1rem auto 3rem;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  .alerts {
+    border-radius: var(--borderRadius);
+    overflow: hidden;
+    width: 100%;
+  }
   .map-container {
     width: var(--fixed-width);
     max-width: 90vw;
@@ -19,6 +24,20 @@ const WrapperWeatherPage = styled.article`
     display: flex;
     justify-content: space-between;
     padding: 1rem;
+    a {
+      &:hover {
+        color: var(--primary-500);
+      }
+    }
+  }
+  .map-container .leaflet-container {
+    cursor: pointer;
+  }
+
+  .leaflet-dragging & .map-container .leaflet-container,
+  .leaflet-dragging & .map-container .leaflet-container .leaflet-interactive,
+  .map-container .leaflet-container.leaflet-dragging {
+    cursor: grabbing;
   }
 `;
 

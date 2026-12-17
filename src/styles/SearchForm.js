@@ -2,7 +2,12 @@ import styled from "styled-components";
 const Wrapper = styled.section`
   position: relative;
   width: 100%;
-  .drop-down   {
+  form,
+  .form-input {
+    width: 100%;
+    min-width: 0;
+  }
+  .drop-down {
     position: absolute;
     top: 100%;
     left: 0;
@@ -32,7 +37,6 @@ const Wrapper = styled.section`
   }
   .ip-location.no-radius {
     border-radius: 0;
-    
   }
 
   .active {

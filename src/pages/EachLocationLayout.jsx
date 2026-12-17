@@ -5,12 +5,14 @@ import axios from "axios";
 import { useEffect } from "react";
 import WeatherPageNavbar from "../components/WeatherPageNavbar";
 import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar"
+import Sidebar from "../components/Sidebar";
+import ScrollTo from "../ScrollTo";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
 function EachLocationLayout() {
   const { setCurrentPlace } = useAppContext();
+  
   const { lat, lon, country, city } = useParams();
   const { isError, isPending, data, error } = useQuery({
     queryKey: ["weather", `${lat},${lon}`],
@@ -39,6 +41,8 @@ function EachLocationLayout() {
   const errorMessage =
     error?.response?.data?.error?.message || "something went wrong";
 
+
+
   if (isPending) {
     return (
       <>
@@ -64,9 +68,16 @@ function EachLocationLayout() {
 
   if (data) {
     return (
-      <main style={{display: "flex", flexDirection: "column", alignItems: "center"
-      }}>
+      <main
+        id="weatherPage"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
         {/* <Navbar /> */}
+        <ScrollTo currentData={data} />
         <WeatherPageNavbar />
         <Sidebar />
         <Outlet context={{ currentData: data }} />

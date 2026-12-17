@@ -71,6 +71,14 @@ const Wrapper = styled.article`
       font-size: 0.8rem;
     }
   }
+  @media (max-width: 768px) {
+    .rise-set {
+      width: 30%;
+    }
+    h4 {
+      font-size: 0.8rem;
+    }
+  } 
 `;
 
 export default Wrapper;

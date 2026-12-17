@@ -25,28 +25,18 @@ const Wrapper = styled.section`
     display: flex;
     align-items: stretch;
     .degree {
-      display: flex;
-      flex-direction: column;
       gap: 2px;
-      justify-content: space-between;
-      align-items: center;
-      height: 100%;
-      margin-left: 3px;
+      sup {
+        font-weight: 700;
+      }
     }
   }
 
   .real-feel {
     display: flex;
     align-items: stretch;
-    .degree {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin-left: 3px;
-      height: 100%;
-    }
     small {
-      font-size: 12px;
+      font-size: 10px;
     }
   }
 

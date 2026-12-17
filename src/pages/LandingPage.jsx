@@ -10,7 +10,7 @@ import { nanoid } from "nanoid";
 import { Link } from "react-router";
 import { HiArrowRight } from "react-icons/hi2";
 import { FadeLoader } from "react-spinners";
-import bug from "../assets/bug2.svg"
+import bug from "../assets/bug2.svg";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
@@ -72,7 +72,11 @@ function LandingPage() {
   if (weatherPending) {
     return (
       <Wrapper>
-        <SearchForm />
+        <SearchForm
+          setSearchQuery={setSearchQuery}
+          queryData={queryData}
+          searchQuery={searchQuery}
+        />
         {
           <section className="loader">
             <FadeLoader color="#36afd7b1" />
@@ -83,12 +87,16 @@ function LandingPage() {
   }
   if (weatherIsError) {
     return (
-      <Wrapper>
-        <SearchForm />
+      <Wrapper id="landingPage">
+        <SearchForm
+          setSearchQuery={setSearchQuery}
+          queryData={queryData}
+          searchQuery={searchQuery}
+        />
         <section className="error">
           <h2>there was an error:</h2>
           <h3>{weatherErrorMessage}</h3>
-          <img src={bug} alt="bug-image"/>
+          <img src={bug} alt="bug-image" />
         </section>
       </Wrapper>
     );
@@ -96,8 +104,12 @@ function LandingPage() {
 
   if (weatherIsError && locations.length < 1) {
     return (
-      <Wrapper>
-        <SearchForm />
+      <Wrapper id="landingPage">
+        <SearchForm
+          setSearchQuery={setSearchQuery}
+          queryData={queryData}
+          searchQuery={searchQuery}
+        />
         <section className="error">
           <h3>We Couldn't grab your location</h3>
           <h4>Please search for a region</h4>
@@ -107,7 +119,7 @@ function LandingPage() {
   }
   const { country, city, lat, lon } = locations[0];
   return (
-    <Wrapper>
+    <Wrapper id="landingPage">
       <SearchForm
         setSearchQuery={setSearchQuery}
         queryData={queryData}

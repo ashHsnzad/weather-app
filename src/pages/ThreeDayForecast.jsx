@@ -1,10 +1,12 @@
-import { useOutletContext } from "react-router";
+import { useOutletContext, useLocation } from "react-router";
 import DailyCard from "../components/DailyCard";
 import Wrapper from "../styles/ThreeDayForecast";
 import AlertsHeader from "../components/AlertsHeader";
+import { useEffect } from "react";
 
 function ThreeDayForecast() {
   const { currentData } = useOutletContext();
+  const location = useLocation();
   const firstDayDate = new Date(currentData.location.localtime);
   const firstMonth = firstDayDate.toLocaleDateString("en-US", {
     month: "long",
@@ -19,8 +21,9 @@ function ThreeDayForecast() {
   const secondDayNumber = secondDayDate.getDate();
   const alerts = currentData.alerts?.alert;
 
+
   return (
-    <Wrapper>
+    <Wrapper id="forecast3days">
       {alerts.length > 0 && <AlertsHeader alerts={alerts} />}
       <h3 className="duration">
         {firstMonth} {firstDayNumber} - {secondMonth} {secondDayNumber}

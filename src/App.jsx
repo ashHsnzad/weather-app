@@ -1,7 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import {
   Home,
-  FavoritePlaces,
   GeneralError,
   SpecificError,
   LandingPage,
@@ -23,7 +22,6 @@ function App() {
       errorElement: <GeneralError />,
       children: [
         { index: true, Component: LandingPage },
-        { path: "favorite-places", Component: FavoritePlaces },
         { path: "locations-list", Component: LocationsList },
       ],
     },

@@ -28,71 +28,134 @@ const Wrapper = styled.article`
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     background-color: var(--white);
     width: 100%;
     padding: 0.3rem 1rem;
-    /* padding-left: 0; */
+    box-sizing: border-box;
   }
-  .dateAndOverall {
+  .date-overall {
     display: flex;
-    justify-content: flex-start;
     align-items: center;
-    width: 50%;
+    justify-content: space-between;
+    gap: 10px;
+    width: 35%;
+    flex-shrink: 0;
+    margin-right: 60px;
   }
   .date {
-    width: 35%;
     display: flex;
     flex-direction: column;
-    /* justify-content: center; */
-    align-items: flex-start;
+    align-items: center;
     gap: 3px;
     h4 {
       font-weight: 700;
+      text-transform: uppercase;
     }
   }
   .overall {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     img {
       width: 50px;
     }
   }
+
   .high-low {
-    small {
-      font-size: 0.6rem;
-    }
-    h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .high,
+  .low {
+    display: flex;
+    align-items: center;
+  }
+  .high {
+    h2 {
       font-weight: 700;
+    }
+  }
+
+  .low {
+    .degree {
+      small {
+        line-height: 0.3;
+        font-size: 10px;
+      }
+      sup {
+        line-height: 0.6;
+      }
     }
   }
   .day-night-rain {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 50%;
+    flex: 0 1 50%;
+    min-width: 0;
+    gap: 10px;
   }
-  .dayAndNight {
+  .day-night {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    min-width: 0;
+    flex: 1;
   }
-  .dayAndNight div {
+  .day-night div {
     margin: 0;
     display: flex;
     align-items: center;
-    justify-content: center;
+    min-width: 0;
+    h5 {
+      flex-shrink: 0;
+    }
+
     span {
-      display: flex;
-      align-items: center;
+      display: block;
       font-size: 1rem;
+      overflow: hidden;
+      flex: 1;
+      min-width: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     img {
       width: 30px;
+      flex-shrink: 0;
     }
   }
   .morning span {
     font-weight: 700;
+  }
+  .precipitation-chance {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+    span {
+      white-space: nowrap;
+      width: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .date {
+      h4 {
+        font-size: 0.9rem;
+      }
+      span {
+        font-size: 0.9rem;
+      }
+    }
+    .overall {
+      img {
+        width: 40px;
+      }
+    }
   }
 `;
 export default Wrapper;

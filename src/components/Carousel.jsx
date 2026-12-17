@@ -1,21 +1,19 @@
-import { useState } from "react";
-import { IoArrowForward } from "react-icons/io5";
-import { IoArrowBack } from "react-icons/io5";
-import { FaDroplet } from "react-icons/fa6";
-import CarouselWrapper from "../styles/Carousel";
+import { useState, useRef, useEffect } from "react";
+import { Link, useParams } from "react-router";
+import { IoArrowForward, IoArrowBack } from "react-icons/io5";
+import { TbDropletHalf2 } from "react-icons/tb";
+import Wrapper from "../styles/Carousel";
 import { useAppContext } from "../AppContext";
 
 function Carousel({ firstTwoDays, currentTime }) {
+  const { country, city, lat, lon } = useParams();
   const { units } = useAppContext();
   const [indexes, setIndexes] = useState(
-    Array.from({ length: 8 }, (value, index) => index),
+    Array.from({ length: 7 }, (value, index) => index),
   );
   let firstIndex = indexes[0];
   let lastIndex = indexes[indexes.length - 1];
 
-  console.log(indexes);
-  console.log(lastIndex);
-  console.log(firstIndex);
   const currentHour = currentTime?.split(" ")[1].split(":")[0];
   const firstHour = firstTwoDays?.find(
     (hour) => hour?.time?.split(" ")[1].split(":")[0] === currentHour,
@@ -24,7 +22,6 @@ function Carousel({ firstTwoDays, currentTime }) {
   const next12Hours = firstTwoDays
     ?.filter((hour) => hour.time_epoch >= firstHour.time_epoch)
     .slice(0, 12);
-  console.log(next12Hours);
 
   const nextHour = () =>
     setIndexes((prev) => Array.from(prev, (index) => index + 1));
@@ -32,8 +29,30 @@ function Carousel({ firstTwoDays, currentTime }) {
   const prevHour = () =>
     setIndexes((prev) => Array.from(prev, (index) => index - 1));
 
+  // adjusting the number of each-hour divs on different screen sizes:
+  const resizeRef = useRef(null);
+  const [visibleHours, setVisibleHours] = useState(0);
+  useEffect(() => {
+    const element = resizeRef.current;
+    if (!element) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const hourlyDataWidth = entry.contentRect.width;
+        const eachHourWidth = 70; // each-hour width
+        const count = Math.max(
+          0,
+          Math.floor((hourlyDataWidth - 2 * 20.8) / eachHourWidth),
+        );
+        setVisibleHours(count);
+      }
+    });
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <CarouselWrapper>
+    <Wrapper>
       <div className="hourly-title">
         <h4>HOURLY WEATHER</h4>
       </div>
@@ -42,7 +61,7 @@ function Carousel({ firstTwoDays, currentTime }) {
           <IoArrowBack />
         </button>
 
-        <div className="hourly-data">
+        <div className="hourly-data" ref={resizeRef}>
           {next12Hours.map((nextHour, i) => {
             const {
               time_epoch,
@@ -52,22 +71,32 @@ function Carousel({ firstTwoDays, currentTime }) {
               condition: { icon, text },
               chance_of_rain,
             } = nextHour;
+            const hour = new Date(time).toLocaleTimeString("en-US", {
+              hour: "2-digit",
+            });
             const temp = units === "c" ? temp_c : temp_f;
-            if (indexes.includes(i))
+            if (indexes.includes(i) && i < firstIndex + visibleHours)
               return (
-                <div key={time_epoch} className="each-hour">
-                  {time.split(" ")[1]}
-                  <img src={icon} alt={text} />
-                  <span className="temp">
-                    {temp}
-                    <sup>&deg;</sup>
-                    <small>{units}</small>
-                  </span>
-                  <span className="precipitation">
-                    <FaDroplet />
-                    {chance_of_rain}%
-                  </span>
-                </div>
+                <Link
+                  to={`/${country}/${city}/${lat}/${lon}/hourly-weather-forecast`}
+                  state={{ scrollTo: `${time_epoch}` }}
+                >
+                  <div key={time_epoch} className="each-hour">
+                    <h4>{hour}</h4>
+                    <img src={icon} alt={text} />
+                    <div className="temp">
+                      <h3>{temp}</h3>
+                      <div className="degree">
+                        <sup>&deg;</sup>
+                        <small>{units}</small>
+                      </div>
+                    </div>
+                    <span className="precipitation">
+                      <TbDropletHalf2 />
+                      <p>{chance_of_rain}%</p>
+                    </span>
+                  </div>
+                </Link>
               );
           })}
         </div>
@@ -76,7 +105,7 @@ function Carousel({ firstTwoDays, currentTime }) {
           <IoArrowForward />
         </button>
       </section>
-    </CarouselWrapper>
+    </Wrapper>
   );
 }
 export default Carousel;

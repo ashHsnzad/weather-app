@@ -33,15 +33,19 @@ const WrapperNavbar = styled.nav`
     width: 3rem;
     height: 4rem;
   }
-  .logo-img {
-    height: 1rem;
-  }
 
   .logo {
     font-size: 1.3rem;
   }
   .menu-btn {
     cursor: pointer;
+    background-color: transparent;
+    border: none;
+    outline: none;
+  svg {
+    color: white;
+    font-size: 1.2rem;
+  }
   }
   .menu-btn.hide-btn {
     visibility: none;

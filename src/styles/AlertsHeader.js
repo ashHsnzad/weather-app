@@ -1,6 +1,6 @@
 import styled from "styled-components";
 const Wrapper = styled.main`
-
+  width: 100%;
   .alerts {
     position: relative;
     background-color: #bd1c11;
