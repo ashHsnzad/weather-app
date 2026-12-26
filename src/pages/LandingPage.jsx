@@ -1,24 +1,20 @@
-import SearchForm from "../components/SearchForm";
-import WeatherCart from "../components/WeatherCart";
-import Wrapper from "../styles/LandingPage";
-import Map from "../components/Map";
-import { useAppContext } from "../AppContext";
-import SearchQueryHook from "../SearchQueryHook";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { nanoid } from "nanoid";
 import { Link } from "react-router";
+import { useAppContext } from "../AppContext";
+import SearchForm from "../components/SearchForm";
+import WeatherCart from "../components/WeatherCart";
+import Map from "../components/Map";
+import Wrapper from "../styles/LandingPage";
 import { HiArrowRight } from "react-icons/hi2";
 import { FadeLoader } from "react-spinners";
 import bug from "../assets/bug2.svg";
+import { nanoid } from "nanoid";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
 function LandingPage() {
-  const { searchQuery, setSearchQuery, queryData, queryErrorMessage } =
-    SearchQueryHook();
-  const { locations, seLocations } = useAppContext();
-
+  const { locations, ipIsPending, ipIsError } = useAppContext();
   const uniqueLocations = locations.filter(
     (location, index, arr) =>
       arr.findIndex(
@@ -29,10 +25,7 @@ function LandingPage() {
       ) === index,
   );
 
-  console.log("uniqueLocations:", uniqueLocations);
-
   let lastThreeLocations = uniqueLocations.slice(0, 3);
-  console.log(lastThreeLocations);
 
   // fetching from the context or localStorage
   const {
@@ -50,13 +43,12 @@ function LandingPage() {
           const result = await axios(
             `${url}&q=${lat},${lon}&aqi=yes&alerts=yes`,
           );
-          console.log(result.data);
           return result.data;
         }),
       );
-      console.log(results);
       return results;
     },
+    enabled: lastThreeLocations.length > 0,
     staleTime: 20 * 60 * 1000,
   });
 
@@ -69,14 +61,10 @@ function LandingPage() {
   // ************Error Handling*************//
   const weatherErrorMessage =
     weatherError?.response?.data?.error?.message || "something went wrong";
-  if (weatherPending) {
+  if (weatherPending || ipIsPending) {
     return (
-      <Wrapper>
-        <SearchForm
-          setSearchQuery={setSearchQuery}
-          queryData={queryData}
-          searchQuery={searchQuery}
-        />
+      <Wrapper id="landingPage">
+        <SearchForm />
         {
           <section className="loader">
             <FadeLoader color="#36afd7b1" />
@@ -88,11 +76,7 @@ function LandingPage() {
   if (weatherIsError) {
     return (
       <Wrapper id="landingPage">
-        <SearchForm
-          setSearchQuery={setSearchQuery}
-          queryData={queryData}
-          searchQuery={searchQuery}
-        />
+        <SearchForm />
         <section className="error">
           <h2>there was an error:</h2>
           <h3>{weatherErrorMessage}</h3>
@@ -102,14 +86,10 @@ function LandingPage() {
     );
   }
 
-  if (weatherIsError && locations.length < 1) {
+  if (ipIsError && locations.length === 0) {
     return (
       <Wrapper id="landingPage">
-        <SearchForm
-          setSearchQuery={setSearchQuery}
-          queryData={queryData}
-          searchQuery={searchQuery}
-        />
+        <SearchForm />
         <section className="error">
           <h3>We Couldn't grab your location</h3>
           <h4>Please search for a region</h4>
@@ -120,29 +100,30 @@ function LandingPage() {
   const { country, city, lat, lon } = locations[0];
   return (
     <Wrapper id="landingPage">
-      <SearchForm
-        setSearchQuery={setSearchQuery}
-        queryData={queryData}
-        searchQuery={searchQuery}
-      />
+      <SearchForm />
       <section className="recent-locations">
         <h5>recent locations</h5>
         <div className="carts-container">
-          {weatherData.map((data, i) => (
-            <WeatherCart
-              icon={data.current.condition.icon}
-              text={data.current.condition.text}
-              currTempC={data.current.temp_c}
-              currTempF={data.current.temp_f}
-              country={data.location.country}
-              city={data.location.name}
-              feelsLikeC={data.current.feelslike_c}
-              feelsLikeF={data.current.feelslike_f}
-              lat={lastThreeLocations[i].lat}
-              lon={lastThreeLocations[i].lon}
-              key={nanoid()}
-            />
-          ))}
+          {weatherData.map((data, i) => {
+            const { condition, temp_c, temp_f, feelslike_c, feelslike_f } =
+              data.current;
+            const { country, name, localtime_epoch } = data.location;
+            return (
+              <WeatherCart
+                icon={condition.icon}
+                text={condition.text}
+                currTempC={temp_c}
+                currTempF={temp_f}
+                country={country}
+                city={name}
+                feelsLikeC={feelslike_c}
+                feelsLikeF={feelslike_f}
+                lat={lastThreeLocations[i].lat}
+                lon={lastThreeLocations[i].lon}
+                key={`${lastThreeLocations[i].lat}-${lastThreeLocations[i].lon}`}
+              />
+            );
+          })}
         </div>
       </section>
       <section className="map-container">

@@ -1,6 +1,7 @@
-import Wrapper from "../styles/TodaySummary";
 import { Link, useParams } from "react-router";
 import { useAppContext } from "../AppContext";
+import Wrapper from "../styles/TodaySummary";
+
 function TodaySummary({ data }) {
   const { units } = useAppContext();
   const { forecastday } = data.forecast;
@@ -31,11 +32,11 @@ function TodaySummary({ data }) {
             />
             <h3>Today: </h3>
             <h4>{forecastday[0].hour[13].condition.text}</h4>
-            <h3 className="temp">Hi: {maxTemp}</h3>
-            <div className="degree">
+            <h3 className="temp">
+              Hi: {maxTemp}
               <sup>&deg;</sup>
               <small>{units}</small>
-            </div>
+            </h3>
           </div>
           <div className="tonight">
             <img
@@ -44,11 +45,11 @@ function TodaySummary({ data }) {
             />
             <h3>Tonight: </h3>
             <h4>{forecastday[0].hour[23].condition.text}</h4>
-            <h3 className="temp">Lo: {minTemp}</h3>
-            <div className="degree">
+            <h3 className="temp">
+              Lo: {minTemp}
               <sup>&deg;</sup>
               <small>{units}</small>
-            </div>
+            </h3>
           </div>
         </div>
         <div />

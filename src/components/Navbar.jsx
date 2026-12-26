@@ -1,8 +1,9 @@
+import { useRef, useEffect } from "react";
+import { NavLink } from "react-router";
+import Wrapper from "../styles/Navbar";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 import { useAppContext } from "../AppContext";
-import { NavLink } from "react-router";
-import WrapperNavbar from "../styles/Navbar";
-import { useRef, useEffect } from "react";
+
 function Navbar() {
   const navbarRef = useRef(null);
   const { isSidebarOpen, setIsSidebarOpen } = useAppContext();
@@ -15,7 +16,7 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   return (
-    <WrapperNavbar ref={navbarRef}>
+    <Wrapper ref={navbarRef}>
       <div className="nav-center">
         <NavLink to="/" end className="nav-logo">
           <svg
@@ -39,7 +40,7 @@ function Navbar() {
           <HiOutlineMenuAlt3 />
         </button>
       </div>
-    </WrapperNavbar>
+    </Wrapper>
   );
 }
 export default Navbar;

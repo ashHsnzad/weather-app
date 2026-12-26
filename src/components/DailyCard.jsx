@@ -1,7 +1,8 @@
+import { useAppContext } from "../AppContext";
 import { FaDroplet } from "react-icons/fa6";
 import { VscWarning } from "react-icons/vsc";
 import Wrapper from "../styles/DailyCard";
-import { useAppContext } from "../AppContext";
+
 function DailyCard({ dayData, alerts }) {
   const { units } = useAppContext();
   const {
@@ -29,40 +30,36 @@ function DailyCard({ dayData, alerts }) {
   const dayOfTheWeek = date.toLocaleDateString("en-US", {
     weekday: "short",
   });
-  console.log(dayOfTheWeek);
+
   const alertDate = alerts?.some(
     (alert) =>
       alert?.effective?.split("T")[0] === dayData.date ||
       alert?.expires?.split("T")[0] === dayData.date,
   );
-  console.log(alerts);
-
-  const firstEffective = alerts[0]?.effective?.split("T")[0];
-  const dateOfTheDay = dayData.date;
-  console.log(typeof firstEffective);
-  console.log(typeof dateOfTheDay);
 
   return (
-    <Wrapper style={{ borderLeft: alertDate ? "3px solid red" : "none" }}>
+    <Wrapper
+      style={{ borderLeft: alertDate ? "3px solid red" : "none" }}
+      id={dayData.date_epoch}
+    >
       <section className="summary">
         <div className="date-overall">
           <div className="date">
-            <h4>{dayOfTheWeek.toUpperCase()}</h4>
-            <span>{dayAndMonth}</span>
+            <h5>{dayOfTheWeek}</h5>
+            <h5>{dayAndMonth}</h5>
           </div>
           <div className="overall">
             <img src={condition.icon} alt={condition.text} />
             <div className="high-low">
-              <h3>
+              <h2>
                 {maxTemp}
                 <sup>&deg;</sup>
-                <small>{units}</small>
-              </h3>
-              <h5>
-                {minTemp}
+              </h2>
+              <h4>
+                /{minTemp}
                 <sup>&deg;</sup>
                 <small>{units}</small>
-              </h5>
+              </h4>
             </div>
           </div>
         </div>
@@ -112,9 +109,9 @@ function DailyCard({ dayData, alerts }) {
                     <h5>{alert.event}</h5>
                   </div>
                   <div className="alert-duration">
-                    <h6>
+                    <h5>
                       {effectiveTimeFormatted} - {expiresTimeFormatted}
-                    </h6>
+                    </h5>
                   </div>
                 </div>
               );

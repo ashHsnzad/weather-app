@@ -1,12 +1,13 @@
-import Wrapper from "../styles/CurrentWeather";
-import { useAppContext } from "../AppContext";
-import { MdKeyboardArrowRight } from "react-icons/md";
 import { Link, useParams } from "react-router";
+import { useAppContext } from "../AppContext";
+import Wrapper from "../styles/CurrentWeather";
+import { MdKeyboardArrowRight } from "react-icons/md";
+
 function CurrentWeather({ data }) {
   const { units } = useAppContext();
   const usEpaIndex = data.air_quality["us-epa-index"];
+  
   let airQuality;
-
   if (!usEpaIndex) {
     airQuality = "Unavailable";
   }
@@ -37,15 +38,11 @@ function CurrentWeather({ data }) {
     "Very Unhealthy": "purple",
     Hazardous: "maroon",
   };
-
   const airQualityColor = airQualityColors[airQuality] ?? "black";
-
   const temp = units === "c" ? data.temp_c : data.temp_f;
   const feelsLike = units === "c" ? data.feelslike_c : data.feelslike_f;
-  console.log(feelsLike);
   const windSpeed =
     units === "c" ? `${data.wind_kph}kph` : `${data.wind_mph}mph`;
-
   const time = new Date(data.last_updated).toLocaleTimeString("en-US", {
     hour: "2-digit",
     minute: "2-digit",
@@ -62,22 +59,16 @@ function CurrentWeather({ data }) {
           <div className="temps-icon-description">
             <div className="temps-icon">
               <img src={data.condition.icon} alt={data.condition.text} />
-
               <div className="temps">
-                <div className="temp">
-                  <h1>{temp}</h1>
-                  <div className="degree">
-                    <sup>&deg;</sup>
-                    <small>{units}</small>
-                  </div>
-                </div>
-                <div className="reelfeel">
-                  <h3>ReelFeel {feelsLike}</h3>
-                  <div className="degree">
-                    <sup>&deg;</sup>
-                    <small>{units}</small>
-                  </div>
-                </div>
+                <h1 className="temp">
+                  {temp}
+                  <sup>&deg;</sup>
+                  <small>{units}</small>
+                </h1>
+                <h3 className="realfeel">
+                  RealFeel {feelsLike}
+                  <sup>&deg;</sup>
+                </h3>
               </div>
             </div>
 

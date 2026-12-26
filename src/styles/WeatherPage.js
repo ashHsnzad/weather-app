@@ -1,10 +1,9 @@
-import { HiH3 } from "react-icons/hi2";
 import styled from "styled-components";
-const WrapperWeatherPage = styled.article`
+const Wrapper = styled.article`
   display: flex;
   flex-direction: column;
   max-width: var(--max-width);
-  margin: 1rem auto 3rem;
+  margin: 1rem auto 0;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
@@ -12,6 +11,7 @@ const WrapperWeatherPage = styled.article`
     border-radius: var(--borderRadius);
     overflow: hidden;
     width: 100%;
+    box-shadow: var(--shadow-1);
   }
   .map-container {
     width: var(--fixed-width);
@@ -41,4 +41,4 @@ const WrapperWeatherPage = styled.article`
   }
 `;
 
-export default WrapperWeatherPage;
+export default Wrapper;

@@ -10,7 +10,7 @@ export const AppContext = createContext();
 export const AppContextProvider = (props) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [currentPlace, setCurrentPlace] = useState(null);
-  const [units, setUnits] = useState("c")
+  const [units, setUnits] = useState("c");
   const [ipData, setIpData] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("ip")) ?? [];
@@ -19,7 +19,6 @@ export const AppContextProvider = (props) => {
     }
   });
 
-  console.log(currentPlace);
   const [locations, setLocations] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("locations")) ?? [];
@@ -37,7 +36,6 @@ export const AppContextProvider = (props) => {
     queryFn: async () => {
       const result = await axios(`${url}&q=auto:ip`);
       const data = result.data;
-      console.log(data);
       return data;
     },
   });
@@ -51,8 +49,6 @@ export const AppContextProvider = (props) => {
   useEffect(() => {
     localStorage.setItem("ip", JSON.stringify(data));
   }, [data?.ip]);
-
-  console.log(ipData);
 
   // grabbing the ip when it changes and for the first time
   useEffect(() => {
@@ -76,16 +72,16 @@ export const AppContextProvider = (props) => {
     }
   }, [data?.region]);
 
-  console.log("lat:", data?.lat);
-  console.log("lon:", data?.lon);
-
   //setting the local storage
 
   useEffect(() => {
-    localStorage.setItem("locations", JSON.stringify(locations));
+    try {
+      localStorage.setItem("locations", JSON.stringify(locations.slice(0, 10)));
+    } catch (error) {
+      console.log(error);
+    }
   }, [locations]);
 
-  console.log("locations:", locations);
   // ************Error Handling*************//
 
   if (ipError) {
@@ -112,7 +108,7 @@ export const AppContextProvider = (props) => {
         ipIsError,
         ipErrorMessage,
         units,
-        setUnits
+        setUnits,
       }}
     >
       {props.children}

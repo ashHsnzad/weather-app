@@ -1,5 +1,5 @@
 import styled from "styled-components";
-const WrapperGeneralError = styled.section`
+const Wrapper = styled.section`
   min-height: 100vh;
   text-align: center;
   display: flex;
@@ -39,4 +39,4 @@ const WrapperGeneralError = styled.section`
   }
 `;
 
-export default WrapperGeneralError;
+export default Wrapper;

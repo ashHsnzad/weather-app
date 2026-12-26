@@ -48,7 +48,10 @@ function AirQualityBrief({ airQuality }) {
             <GiWindsock className="icon" />
             <h4>air quality</h4>
           </div>
-          <div style={{ borderRight: `4px solid ${airQualityColor}` }} className="quality">
+          <div
+            style={{ borderRight: `4px solid ${airQualityColor}` }}
+            className="quality"
+          >
             <h4>{quality}</h4>
           </div>
         </div>

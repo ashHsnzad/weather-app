@@ -4,10 +4,9 @@ import {
   useSearchParams,
   useParams,
 } from "react-router";
-
 import { useState } from "react";
-import Wrapper from "../styles/HourlyForecast";
 import HourlyCard from "../components/HourlyCard";
+import Wrapper from "../styles/HourlyForecast";
 import { FiArrowRight } from "react-icons/fi";
 
 function HourlyForecast() {
@@ -31,9 +30,6 @@ function HourlyForecast() {
   const remainedHours = firstDay.filter((hour) => {
     return hour.time_epoch >= firstHour.time_epoch;
   });
-
-  console.log(remainedHours);
-  console.log(thirdDay);
   const toggleCard = (id) => {
     let newActiveId;
     id === activeId ? (newActiveId = null) : (newActiveId = id);
@@ -42,43 +38,39 @@ function HourlyForecast() {
   if (!day) {
     return (
       <Wrapper>
-        {remainedHours.map((hour) => {
+        {remainedHours.map((hour, index) => {
           return (
             <HourlyCard
+              setActiveId={setActiveId}
               hour={hour}
               key={hour.time_epoch}
               activeId={activeId}
               toggleCard={toggleCard}
+              index={index}
             />
           );
         })}
-        <h4>Further ahead</h4>
-        <hr />
-        <NavLink to="?day=2" className="further-ahead">
-          <div>
+        <div className="further-ahead">
+          <div className="title">
+            <h4>Further ahead</h4>
+          </div>
+          <NavLink to="?day=2">
             <h4>Tomorrow</h4>
             <FiArrowRight />
-          </div>
-        </NavLink>
-        <hr />
-        <NavLink to="?day=3" className="further-ahead">
-          <div>
+          </NavLink>
+          <NavLink to="?day=3">
             <h4>The day after Tomorrow</h4>
             <FiArrowRight />
-          </div>
-        </NavLink>
-        <hr />
-        <NavLink to={dailyRoute} className="further-ahead">
-          <div>
+          </NavLink>
+          <NavLink to={dailyRoute}>
             <h4>3-day</h4>
             <FiArrowRight />
-          </div>
-        </NavLink>
+          </NavLink>
+        </div>
       </Wrapper>
     );
   }
   if (day === "2") {
-    console.log(secondDay);
     return (
       <Wrapper>
         {secondDay.map((hour) => {
@@ -88,24 +80,23 @@ function HourlyForecast() {
               key={hour.time_epoch}
               activeId={activeId}
               toggleCard={toggleCard}
+              setActiveId={setActiveId}
             />
           );
         })}
-        <h4>Further ahead</h4>
-        <hr />
-        <NavLink to="?day=3" className="further-ahead">
-          <div>
+        <div className="further-ahead">
+          <div className="title">
+            <h4>Further ahead</h4>
+          </div>
+          <NavLink to="?day=3">
             <h4>Next Day</h4>
             <FiArrowRight />
-          </div>
-        </NavLink>
-        <hr />
-        <NavLink to={dailyRoute} className="further-ahead">
-          <div>
+          </NavLink>
+          <NavLink to={dailyRoute}>
             <h4>3-day</h4>
             <FiArrowRight />
-          </div>
-        </NavLink>
+          </NavLink>
+        </div>
       </Wrapper>
     );
   }
@@ -119,17 +110,19 @@ function HourlyForecast() {
               key={hour.time_epoch}
               activeId={activeId}
               toggleCard={toggleCard}
+              setActiveId={setActiveId}
             />
           );
         })}
-        <h4>Further ahead</h4>
-        <hr />
-        <NavLink to={dailyRoute} className="further-ahead">
-          <div>
+        <div className="further-ahead">
+          <div className="title">
+            <h4>Further ahead</h4>
+          </div>
+          <NavLink to={dailyRoute}>
             <h4>3-day</h4>
             <FiArrowRight />
-          </div>
-        </NavLink>
+          </NavLink>
+        </div>
       </Wrapper>
     );
   }

@@ -6,57 +6,49 @@ const Wrapper = styled.article`
   background-color: var(--white);
   padding: 1rem 1rem;
   max-width: 90vw;
-  margin: 1rem 0;
   gap: 2rem;
-
-  /* .daily-forecast {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    border-bottom-right-radius: var(--borderRadius);
-    border-bottom-left-radius: var(--borderRadius);
-    overflow: hidden;
-  } */
+  box-shadow: var(--shadow-2);
   .summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-
-    /* padding-left: 0; */
   }
   .date-overall {
     display: flex;
     justify-content: space-between;
-    width: 40%;
+    width: 30%;
     align-items: center;
-
   }
   .date {
-    width: 35%;
     display: flex;
     flex-direction: column;
-    /* justify-content: center; */
-    align-items: flex-start;
+    justify-content: center;
+    align-items: center;
     gap: 3px;
-    h4 {
+
+    h5 {
       font-weight: 600;
+      text-transform: uppercase;
     }
   }
   .overall {
+    width: 50%;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     img {
-      width: 50px;
+      width: 70px;
     }
   }
   .high-low {
-    small {
-      font-size: 0.6rem;
+    display: flex;
+    align-items: baseline;
+    h2 {
+      font-weight: 700;
     }
-    h3 {
-      font-weight: 600;
+    h4 {
+      color: var(--grey-500);
     }
   }
 
@@ -69,6 +61,7 @@ const Wrapper = styled.article`
       display: flex;
       align-items: center;
       font-size: 1rem;
+      color: var(--grey-500);
     }
     img {
       width: 30px;
@@ -123,13 +116,32 @@ const Wrapper = styled.article`
       font-weight: 700;
       text-transform: lowercase;
       small {
-        font-size: 12px;
-        font-weight: 400;
+        font-size: 10px;
       }
     }
   }
   .data-table :last-child {
     border: none;
+  }
+
+  @media (max-width: 768px) {
+    .date-overall {
+      width: 50%;
+    }
+    .overall {
+      width: 66%;
+      flex-shrink: 1;
+      img {
+        width: 40px;
+      }
+    }
+    .high-low {
+      width: 50%;
+      h2 {
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+    }
   }
 `;
 export default Wrapper;

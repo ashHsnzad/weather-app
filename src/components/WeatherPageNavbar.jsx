@@ -1,31 +1,59 @@
-import { NavLink } from "react-router";
-import { useParams } from "react-router";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import { NavLink, useParams } from "react-router";
 import { useAppContext } from "../AppContext";
-import WrapperReports, { WrapperTopNavbar } from "../styles/WeatherPageNavbar";
-import SearchForm from "./SearchForm";
-import Autocomplete from "./Autocomplete";
 import SearchQueryHook from "../SearchQueryHook";
+import SearchForm from "./SearchForm";
+import WrapperReports, { WrapperTopNavbar } from "../styles/WeatherPageNavbar";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 
-function WeatherPageNavbar() {
-  const { currentPlace, isSidebarOpen, setIsSidebarOpen, units } =
+const queryUrl = `https://api.weatherapi.com/v1/current.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
+
+function WeatherPageNavbar({ showReports = true }) {
+  const { currentPlace, locations, isSidebarOpen, setIsSidebarOpen, units } =
     useAppContext();
   const { searchQuery, setSearchQuery, queryData, queryErrorMessage } =
     SearchQueryHook();
-  const { lat, lon, country, city } = useParams();
-  const weatherPageUrl = `/${country}/${city}/${lat}/${lon}`;
 
-  if (!currentPlace) {
-    return <h4>loading...</h4>;
-  }
+  const {
+    country: countryParam,
+    name: cityParam,
+    lat: latParam,
+    lon: lonParam,
+  } = useParams();
 
+  const fallbackLocation = locations?.[0];
+
+  const { data: fallbackData } = useQuery({
+    queryKey: ["navbar-fallback", fallbackLocation?.lat, fallbackLocation?.lon],
+    queryFn: async () => {
+      const result = await axios(
+        `${queryUrl}&q=${fallbackLocation.lat},${fallbackLocation.lon}`,
+      );
+      return result.data;
+    },
+    enabled: !currentPlace && Boolean(fallbackLocation),
+    staleTime: 20 * 60 * 1000,
+  });
+  const activeLocation = currentPlace || fallbackData;
+  const { country, name, lat, lon, region } = activeLocation?.location || {};
+
+  const finalCountry = countryParam || country;
+  const finalCity = cityParam || name;
+  const finalLat = latParam ?? lat;
+  const finalLon = lonParam ?? lon;
+
+  const weatherPageUrl =
+    finalCountry && finalCity && finalLat != null && finalLon != null
+      ? `/${finalCountry}/${finalCity}/${finalLat}/${finalLon}`
+      : null;
   return (
     <>
       <WrapperTopNavbar>
         <section className="top-navbar">
           <div className="top-nav-center">
             <div className="left-side">
-              <NavLink to="/" end className="logo" state={{scrollTo: "home"}}>
+              <NavLink to="/" end className="logo" state={{ scrollTo: "home" }}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   id="Layer_1"
@@ -38,31 +66,32 @@ function WeatherPageNavbar() {
                 </svg>
                 <h3>AccuWeather</h3>
               </NavLink>
-              <NavLink
-                className="summary"
-                to={weatherPageUrl}
-                state={{ scrollTo: "weatherPage" }}
-              >
-                <h4>
-                  {currentPlace.location.name}, {currentPlace.location.region}{" "}
-                  {""}
-                </h4>
-                <div>
-                  <h5>
-                    {units === "c"
-                      ? currentPlace.current.temp_c
-                      : currentPlace.current.temp_f}
-                  </h5>
-                  <div className="degree">
-                    <sup>&deg;</sup>
-                    <small>{units}</small>
+              {activeLocation && weatherPageUrl && (
+                <NavLink
+                  className="summary"
+                  to={weatherPageUrl}
+                  state={{ scrollTo: "weatherPage" }}
+                >
+                  <h4 className="active-location">
+                    {activeLocation.location.name},{" "}
+                    {activeLocation.location.region} {""}
+                  </h4>
+                  <div>
+                    <h4 className="active-location-temp">
+                      {units === "c"
+                        ? activeLocation.current.temp_c
+                        : activeLocation.current.temp_f}
+                      <sup>&deg;</sup>
+                      <small>{units}</small>
+                    </h4>
+
+                    <img
+                      src={activeLocation.current.condition.icon}
+                      alt={activeLocation.current.condition.text}
+                    />
                   </div>
-                  <img
-                    src={currentPlace.current.condition.icon}
-                    alt={currentPlace.current.condition.text}
-                  />
-                </div>
-              </NavLink>
+                </NavLink>
+              )}
             </div>
             <div className="right-side">
               <SearchForm
@@ -70,11 +99,9 @@ function WeatherPageNavbar() {
                 queryData={queryData}
                 searchQuery={searchQuery}
               />
-              <div className="auto-complete">
-                <Autocomplete fetchedPlaces={queryData} />
-              </div>
+
               <button
-                className={`menu-btn${isSidebarOpen ? "hide-btn" : ""}`}
+                className={`menu-btn ${isSidebarOpen ? "hide-btn" : ""}`}
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               >
                 <HiOutlineMenuAlt3 />
@@ -83,25 +110,24 @@ function WeatherPageNavbar() {
           </div>
         </section>
       </WrapperTopNavbar>
-      <WrapperReports>
-        <section className="reports">
-          <NavLink to={weatherPageUrl} end>
-            <h5>today</h5>
-          </NavLink>
-          <NavLink to={`${weatherPageUrl}/hourly-weather-forecast`}>
-            <h5>hourly</h5>
-          </NavLink>
-          <NavLink to={`${weatherPageUrl}/3-day-weather-forecast`}>
-            <h5>3-day</h5>
-          </NavLink>
-          <NavLink to={`${weatherPageUrl}/weather-radar`}>
-            <h5>radar</h5>
-          </NavLink>
-          <NavLink to={`${weatherPageUrl}/air-quality`}>
-            <h5>air quality</h5>
-          </NavLink>
-        </section>
-      </WrapperReports>
+      {showReports && weatherPageUrl && (
+        <WrapperReports id="weather-reports">
+          <section className="reports">
+            <NavLink to={weatherPageUrl} end>
+              <h5>today</h5>
+            </NavLink>
+            <NavLink to={`${weatherPageUrl}/hourly-weather-forecast`}>
+              <h5>hourly</h5>
+            </NavLink>
+            <NavLink to={`${weatherPageUrl}/3-day-weather-forecast`}>
+              <h5>3-day</h5>
+            </NavLink>
+            <NavLink to={`${weatherPageUrl}/weather-radar`}>
+              <h5>radar</h5>
+            </NavLink>
+          </section>
+        </WrapperReports>
+      )}
     </>
   );
 }

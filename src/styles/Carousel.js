@@ -35,6 +35,7 @@ const Wrapper = styled.article`
     overflow: hidden;
     border-bottom-right-radius: var(--borderRadius);
     border-bottom-left-radius: var(--borderRadius);
+    box-shadow: var(--shadow-1);
   }
   .hourly-data {
     display: flex;
@@ -56,17 +57,12 @@ const Wrapper = styled.article`
     }
   }
   .temp {
-    margin-bottom: 0.8rem;
+    margin-block: 0.8rem;
     font-weight: 600;
+    font-weight: 700;
     font-size: 1.3rem;
-    display: flex;
-    align-items: center;
-    h3 {
-      font-weight: 700;
-    }
     small {
-      font-size: 0.8rem;
-      line-height: 0.5;
+      font-size: 0.6rem;
     }
   }
   .precipitation {

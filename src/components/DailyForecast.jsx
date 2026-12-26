@@ -1,11 +1,10 @@
-import Wrapper from "../styles/DailyForecast";
 import { Link, useParams } from "react-router";
-import { FaDroplet } from "react-icons/fa6";
 import { useAppContext } from "../AppContext";
+import Wrapper from "../styles/DailyForecast";
+import { FaDroplet } from "react-icons/fa6";
+import { nanoid } from "nanoid";
 
 function DailyForecast({ forecast, localtime, alerts }) {
-  
-  console.log(location);
   const alertsDateArray = alerts?.flatMap((alert) => [
     alert.effective.split("T")[0],
     alert.expires.split("T")[0],
@@ -15,7 +14,7 @@ function DailyForecast({ forecast, localtime, alerts }) {
   const { units } = useAppContext();
   return (
     <Wrapper>
-      <Link to={`${url}#forecast3days`} state={{scrollTo: "forecast3days"}}>
+      <Link to={url} state={{ scrollTo: "forecast3days" }}>
         <div className="daily-title">
           <h4>3-day weather forecast</h4>
         </div>
@@ -34,7 +33,11 @@ function DailyForecast({ forecast, localtime, alerts }) {
           const maxTemp = units === "c" ? maxtemp_c : maxtemp_f;
           const minTemp = units === "c" ? mintemp_c : mintemp_f;
           return (
-            <Link>
+            <Link
+              to={url}
+              state={{ scrollTo: eachDay.date_epoch }}
+              key={eachDay.date_epoch}
+            >
               <div
                 className="each-day"
                 style={{ borderLeft: isThereAlert ? "3px solid red" : "" }}
@@ -51,20 +54,18 @@ function DailyForecast({ forecast, localtime, alerts }) {
                     />
                     <div className="high-low">
                       <div className="high">
-                        <h2>{maxTemp}</h2>
-                        <div className="degree">
-                          {" "}
+                        <h2>
+                          {maxTemp}
                           <sup>&deg;</sup>
                           <small>{units}</small>
-                        </div>
+                        </h2>
                       </div>
                       <div className="low">
-                        <h3>{minTemp}</h3>
-                        <div className="degree">
-                          {" "}
+                        <h3>
+                          {minTemp}
                           <sup>&deg;</sup>
                           <small>{units}</small>
-                        </div>
+                        </h3>
                       </div>
                     </div>
                   </div>

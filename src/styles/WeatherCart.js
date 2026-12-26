@@ -1,6 +1,7 @@
 import styled from "styled-components";
 const Wrapper = styled.section`
   background-color: rgba(64, 71, 92, 0.32);
+
   a {
     color: white;
   }
@@ -16,31 +17,22 @@ const Wrapper = styled.section`
       align-items: center;
       height: auto;
     }
-  }
-  h2,
-  h3 {
-    font-weight: 700;
-  }
-  .temp {
-    display: flex;
-    align-items: stretch;
-    .degree {
-      gap: 2px;
-      sup {
-        font-weight: 700;
-      }
+    h3 {
+      font-weight: 700;
+      margin-bottom: 5px;
     }
   }
 
-  .real-feel {
-    display: flex;
-    align-items: stretch;
-    small {
-      font-size: 10px;
-    }
+  small {
+    color: white;
+  }
+  p {
+    font-weight: 300;
   }
 
-  @media (max-width: 786px) {
+  @media (max-width: 768px) {
+    display: flex;
+    flex-direction: column;
     .weather-cart {
       display: none;
     }
@@ -49,17 +41,15 @@ const Wrapper = styled.section`
       justify-content: space-between;
       align-items: center;
       padding: 0 0.8rem;
-      div {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        img {
-          height: 3rem;
-        }
-      }
     }
-    .temp h3 {
-      font-weight: 400;
+    .icon-temp {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 25%;
+      img {
+        height: 3rem;
+      }
     }
   }
 `;

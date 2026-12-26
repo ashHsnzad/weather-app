@@ -20,6 +20,7 @@ const Wrapper = styled.article`
     padding: 0.8rem;
     border-bottom-right-radius: var(--borderRadius);
     border-bottom-left-radius: var(--borderRadius);
+    box-shadow: var(--shadow-1);
   }
   hr {
     height: 0.8px;

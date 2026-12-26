@@ -4,7 +4,7 @@ const Wrapper = styled.section`
   flex-direction: column;
   width: var(--fixed-width);
   max-width: 90vw;
-  margin: 1rem 0;
+  margin-bottom: 1rem;
   gap: 1px;
   img {
     height: 30px;
@@ -30,6 +30,7 @@ const Wrapper = styled.section`
     border-bottom-left-radius: var(--borderRadius);
     display: flex;
     flex-direction: column;
+    box-shadow: var(--shadow-1);
   }
   .today,
   .tonight {
@@ -49,16 +50,6 @@ const Wrapper = styled.section`
   .temp {
     margin-left: 1rem;
     font-weight: 700;
-  }
-  .degree {
-    sup {
-      font-weight: 700;
-      line-height: 0.4rem;
-    }
-    small {
-      line-height: 0.2rem;
-      font-size: 12px;
-    }
   }
 `;
 

@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-const WrapperNavbar = styled.nav`
+const Wrapper = styled.nav`
   position: sticky;
   top: 0;
   z-index: 20000;
@@ -42,10 +42,10 @@ const WrapperNavbar = styled.nav`
     background-color: transparent;
     border: none;
     outline: none;
-  svg {
-    color: white;
-    font-size: 1.2rem;
-  }
+    svg {
+      color: white;
+      font-size: 1.2rem;
+    }
   }
   .menu-btn.hide-btn {
     visibility: none;
@@ -66,14 +66,5 @@ const WrapperNavbar = styled.nav`
   a {
     color: white;
   }
-
-  /* @media screen and (max-width: 768px) {
-    .menu-btn {
-      display: block;
-    }
-    .nav-links {
-      display: none;
-    }
-  } */
 `;
-export default WrapperNavbar;
+export default Wrapper;

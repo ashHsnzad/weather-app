@@ -15,9 +15,8 @@ export const WrapperTopNavbar = styled.header`
     align-items: center;
     width: 100vw;
     background-color: black;
-    color: white;
     height: 4rem;
-    h4 {
+    .active-location, .active-location-temp {
       color: white;
     }
   }
@@ -78,10 +77,11 @@ export const WrapperTopNavbar = styled.header`
         height: 2.2rem;
         margin-left: 2px;
       }
-      .degree small {
-        font-size: 10px;
-      }
     }
+  }
+
+  small {
+    color: white;
   }
 
   .right-side {

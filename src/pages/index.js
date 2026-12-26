@@ -1,6 +1,5 @@
 export { default as GeneralError } from "./GeneralError";
 export { default as Home } from "./Home";
-export { default as SpecificError } from "./SpecificError";
 export { default as LandingPage } from "./LandingPage";
 export { default as WeatherPage } from "./WeatherPage";
 export { default as LocationsList } from "./LocationsList";

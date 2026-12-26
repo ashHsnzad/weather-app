@@ -4,15 +4,36 @@ import { useState } from "react";
 import { useAppContext } from "../AppContext.jsx";
 import Autocomplete from "./Autocomplete.jsx";
 import RecentSearches from "./RecentSearches.jsx";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import SearchQueryHook from "../SearchQueryHook.jsx";
+const url = `https://api.weatherapi.com/v1/ip.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
-function SearchForm({ setSearchQuery, queryData, searchQuery }) {
-  const { ipData, setIpData, locations, setLocations } = useAppContext();
+function SearchForm() {
+    const { searchQuery, setSearchQuery, queryData, queryErrorMessage } =
+    SearchQueryHook();
+  const {
+    data,
+    isPending: ipIsPending,
+    isError: ipIsError,
+    error: ipError,
+  } = useQuery({
+    queryKey: ["ip-location"],
+    queryFn: async () => {
+      const result = await axios(`${url}&q=auto:ip`);
+      const data = result.data;
+      
+      return data;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+  const { locations, setLocations } = useAppContext();
   const {
     country_name: ipCountry,
     city: ipCity,
     lat: ipLat,
     lon: ipLon,
-  } = ipData;
+  } = data || {};
 
   const index = locations.findIndex(
     (loc) => loc.lat === ipLat && loc.lon === ipLon,
@@ -48,7 +69,7 @@ function SearchForm({ setSearchQuery, queryData, searchQuery }) {
   return (
     <Wrapper onBlur={handleBlur}>
       <form
-        className={inputFocused && "active"}
+        className={inputFocused ? "active" : ""}
         action={search}
         onFocus={handleFocus}
       >

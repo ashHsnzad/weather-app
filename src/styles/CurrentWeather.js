@@ -20,14 +20,15 @@ const Wrapper = styled.article`
   }
   .current-summary {
     display: flex;
-    /* height: 14rem; */
     justify-content: space-between;
     flex-direction: row;
     align-items: center;
     background-color: white;
+    gap: 10px;
     padding: 1rem;
     border-bottom-right-radius: var(--borderRadius);
     border-bottom-left-radius: var(--borderRadius);
+    box-shadow: var(--shadow-1);
   }
   .temps-icon-description {
     display: flex;
@@ -39,6 +40,7 @@ const Wrapper = styled.article`
   .temps-icon {
     display: flex;
     align-items: center;
+    gap: 7px;
   }
 
   img {
@@ -50,43 +52,12 @@ const Wrapper = styled.article`
     display: flex;
     flex-direction: column;
     align-items: start;
+    gap: 4px;
   }
 
   .temp {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    h1 {
-      font-size: 3rem;
-      font-weight: 700;
-    }
-    .degree {
-      justify-content: space-evenly;
-      height: 100%;
-      margin-left: 0;
-      sup {
-        line-height: 1.3;
-        font-size: 1.2rem;
-        font-weight: 700;
-      }
-      small {
-        line-height: 1;
-        font-size: 1rem;
-      }
-    }
-  }
-  .reelfeel {
-    display: flex;
-    align-items: center;
-    .degree {
-      sup {
-        line-height: 0.6rem;
-      }
-      small {
-        line-height: 0.3rem;
-        font-size: 10px;
-      }
-    }
+    font-size: 2.5rem;
+    font-weight: 700;
   }
 
   .description {
@@ -138,8 +109,17 @@ const Wrapper = styled.article`
 
   @media (max-width: 768px) {
     img {
-      width: 4rem;
-      height: 4rem;
+      width: 3rem;
+      height: 3rem;
+    }
+    .temp {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .realfeel {
+      font-size: 1rem;
+
+      
     }
   }
 `;

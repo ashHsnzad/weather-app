@@ -6,7 +6,7 @@ const Wrapper = styled.section`
   align-items: left;
   width: 600px;
   max-width: 90vw;
-  margin: 3rem auto;
+  margin: 3rem auto 4rem;
   gap: 1rem;
   position: relative;
   h4,
@@ -66,6 +66,7 @@ const Wrapper = styled.section`
     background-color: white;
     overflow: hidden;
     border-radius: var(--borderRadius);
+    box-shadow: var(--shadow-2);
   }
   .map-title {
     display: flex;

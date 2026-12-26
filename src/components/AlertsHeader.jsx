@@ -5,8 +5,10 @@ function AlertsHeader({ alerts }) {
     <Wrapper>
       {alerts.length && (
         <div className="alerts">
-          <VscWarning />
-          <span>{alerts.length}</span>
+          <div className="alert-numbers">
+            <VscWarning />
+            <span>{alerts.length}</span>
+          </div>
           <h4>{alerts[0].event}</h4>
         </div>
       )}

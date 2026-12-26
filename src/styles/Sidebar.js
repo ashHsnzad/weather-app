@@ -4,17 +4,17 @@ const Wrapper = styled.aside`
     position: fixed;
     top: 0;
     right: 0;
-    width: 20vw;
+    width: 25vw;
     height: 100%;
     opacity: 0;
     visibility: hidden;
-    margin-left: 1rem;
   }
   &.show-sidebar {
     opacity: 1;
     visibility: visible;
     background-color: var(--white);
     z-index: 100000000;
+    box-shadow: var(--shadow-3);
   }
 
   .sidebar-container {
@@ -36,14 +36,15 @@ const Wrapper = styled.aside`
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 0.5rem;
+
+    svg {
+      height: 2rem;
+      width: 2rem;
+      fill: orange;
+      transform: translateX(-5px);
+    }
   }
-  .logo-img {
-    height: 1rem;
-  }
-  .logo {
-    font-size: 1.3rem;
-  }
+
   .aside-close-btn {
     border: none;
     cursor: pointer;
@@ -107,28 +108,58 @@ const Wrapper = styled.aside`
       &:hover {
         color: var(--primary-400);
       }
-      .active {
-        color: var(--primary-300);
+      &.active {
+        h4 {
+          font-weight: 500;
+        }
+      }
+      h4 {
+        font-weight: 300;
       }
     }
   }
   @media (max-width: 1024px) {
     &.show-sidebar {
-      width: 40vw;
+      width: 40%;
     }
   }
 
   @media (max-width: 768px) {
     &.show-sidebar {
-      width: 100vw;
+      color: white;
+      width: 100%;
+      background-color: #1f1f1f;
+    }
+
+    .sidebar-links {
+      a {
+        color: hsla(0, 0%, 100%, 0.6);
+        &.active {
+          color: white;
+          h4 {
+            font-weight: 400;
+          }
+        }
+      }
+    }
+    .aside-close-btn {
+      svg {
+        color: white;
+      }
+    }
+    .units {
+      h4 {
+        color: hsla(0, 0%, 100%, 0.6);
+        font-weight: 300;
+      }
+    }
+    .current-location,
+    .sidebar-header,
+    .settings {
+      /* padding: 1rem 1.5rem; */
+      border-bottom: 0.6px solid var(--grey-200-1);
     }
   }
-
-  /* @media (min-width: 768px) {
-    &.show-sidebar {
-      display: none;
-    }
-  } */
 `;
 
 export default Wrapper;

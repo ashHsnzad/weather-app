@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import axios from "axios";
-const queryUrl = `http://api.weatherapi.com/v1/search.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
+const queryUrl = `https://api.weatherapi.com/v1/search.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
 function SearchQueryHook() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -21,6 +21,7 @@ function SearchQueryHook() {
       return results.data;
     },
     enabled: debouncedQuery.length > 1,
+    staleTime: 20 * 60 * 1000,
   });
   useEffect(() => {
     const timer = setTimeout(() => {

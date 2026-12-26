@@ -10,7 +10,10 @@ function ScrollTo({ currentData }) {
       });
     }
     if (targetId) {
-      document.getElementById(targetId)?.scrollIntoView();
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: "smooth"
+      });
+
     }
   }, [location?.state, location.pathname, currentData]);
 

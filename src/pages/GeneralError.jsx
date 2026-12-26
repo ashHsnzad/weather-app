@@ -2,13 +2,13 @@ import { useRouteError, Link } from "react-router";
 import error404 from "../assets/error404.svg";
 import bug from "../assets/bug2.svg";
 import { IoReturnUpBackSharp } from "react-icons/io5";
-import WrapperGeneralError from "../styles/GeneralError";
+import Wrapper from "../styles/GeneralError";
 
 function GeneralError() {
   const error = useRouteError();
   console.log(error);
   return (
-    <WrapperGeneralError>
+    <Wrapper>
       {error.status === 404 ? (
         <div>
           <h3>This page does not exist!</h3>
@@ -29,7 +29,7 @@ function GeneralError() {
           <img src={bug} alt="error" />
         </div>
       )}
-    </WrapperGeneralError>
+    </Wrapper>
   );
 }
 export default GeneralError;

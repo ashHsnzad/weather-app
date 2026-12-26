@@ -1,9 +1,8 @@
-import Wrapper from "../styles/RecentSearches";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
 import { Link } from "react-router";
 import axios from "axios";
 import { useAppContext } from "../AppContext";
+import Wrapper from "../styles/RecentSearches";
 import { nanoid } from "nanoid";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
@@ -20,7 +19,6 @@ function RecentSearches() {
   );
 
   let lastFiveSearches = uniqueLocations.slice(0, 5);
-  console.log(lastFiveSearches);
 
   const { isError, error, data, isPending, isSuccess } = useQuery({
     queryKey: ["recent-searches", lastFiveSearches || []],
@@ -30,11 +28,9 @@ function RecentSearches() {
           const lat = search.lat;
           const lon = search.lon;
           const result = await axios(`${url}&q=${lat},${lon}`);
-          console.log(result.data);
           return result.data;
         }),
       );
-      console.log(results);
       return results;
     },
     staleTime: 20 * 60 * 1000,
@@ -48,6 +44,9 @@ function RecentSearches() {
 
   return (
     <Wrapper>
+      <div className="recent-title">
+        <h5>Recent</h5>
+      </div>
       {data?.map((searched) => {
         const { localtime_epoch, name, country, region, lat, lon } =
           searched.location;
@@ -66,21 +65,24 @@ function RecentSearches() {
                 id: nanoid(),
               })
             }
+            key={`${lat}-${lon}`}
             onMouseDown={handleMouseDown}
           >
-            <div className="recent-search" key={localtime_epoch}>
+            <div className="recent-search">
               <div className="location">
                 <h3>{name}</h3>
-                <h4>
+                <h5>
                   {region}, {country}
-                </h4>
+                </h5>
               </div>
-              <img src={icon} alt={text} />
-              <h3>
-                {units === "c" ? temp_c : temp_f}
-                <sup>&deg;</sup>
-                <small>{units}</small>
-              </h3>
+              <div className="icon-temp">
+                <img src={icon} alt={text} />
+                <h3>
+                  {units === "c" ? temp_c : temp_f}
+                  <sup>&deg;</sup>
+                  <small>{units}</small>
+                </h3>
+              </div>
             </div>
           </Link>
         );

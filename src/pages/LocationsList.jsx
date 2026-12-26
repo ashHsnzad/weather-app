@@ -1,42 +1,77 @@
-import { useSearchParams } from "react-router";
+import { useSearchParams, Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router";
 import axios from "axios";
-import WrapperLocationsList from "../styles/LocationsList";
 import { useAppContext } from "../AppContext";
+import Sidebar from "../components/Sidebar";
+import WeatherPageNavbar from "../components/WeatherPageNavbar";
+import Wrapper from "../styles/LocationsList";
+import { FadeLoader } from "react-spinners";
+import bug from "../assets/bug2.svg";
 import { nanoid } from "nanoid";
-const queryUrl = `http://api.weatherapi.com/v1/search.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
+
+const queryUrl = `https://api.weatherapi.com/v1/search.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 function LocationsList() {
-  const { locations, setLocations } = useAppContext();
+  const { setLocations } = useAppContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q");
 
-  const { isPending, data, isError, isSuccess } = useQuery({
-    queryKey: ["searches", "query"],
+  const { isPending, data, isError, error } = useQuery({
+    queryKey: ["searches", query],
     queryFn: async () => {
       const results = await axios(`${queryUrl}&q=${query}`);
-      // console.log(results.data);
       return results.data;
     },
+    staleTime: 20 * 60 * 1000,
   });
-  console.log(data);
+
+  if (axios.isAxiosError(error)) {
+    console.log(error?.response?.data?.error?.message);
+  } else console.log(error);
+
+  const errorMessage =
+    error?.response?.data?.error?.message || "something went wrong";
 
   const handleClick = (locationData) =>
     setLocations((prev) => [locationData, ...prev]);
+  if (isPending) {
+    return (
+      <Wrapper>
+        <WeatherPageNavbar showReports={false} />
+        <Sidebar />
+        <section className="loader">
+          <FadeLoader color="#36afd7b1" />
+        </section>
+      </Wrapper>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Wrapper>
+        <WeatherPageNavbar showReports={false} />
+        <Sidebar />
+        <section className="error">
+          <h2>there was an error:</h2>
+          <h3>{errorMessage}</h3>
+          <img src={bug} alt="bug-image" />
+        </section>
+      </Wrapper>
+    );
+  }
 
   return (
-    <WrapperLocationsList>
-      <div className="content">
+    <Wrapper>
+      <WeatherPageNavbar showReports={false} />
+      <Sidebar />
+      <article className="content">
         <div className="result-length">
-          <p>
+          <h5>
             Showing {data?.length} results for "{query}"
-          </p>
+          </h5>
         </div>
-
-        <article>
+        <section className="locations">
           {data?.map((location) => {
             const { name, region, country, id, lat, lon } = location;
-            console.log(id);
             return (
               <Link
                 key={id}
@@ -49,23 +84,21 @@ function LocationsList() {
                     region: region,
                     country: country,
                     id: nanoid(),
-                    
                   })
                 }
               >
-                <div>
-                  <h5>{name}</h5>
-                  <p>
+                <div className="each-location">
+                  <h4>{name}</h4>
+                  <h5>
                     {region}, {country}
-                  </p>
+                  </h5>
                 </div>
               </Link>
             );
           })}
-        </article>
-      </div>
-      ;
-    </WrapperLocationsList>
+        </section>
+      </article>
+    </Wrapper>
   );
 }
 export default LocationsList;

@@ -1,12 +1,25 @@
+import { useLocation } from "react-router";
+import { useEffect } from "react";
+import { useAppContext } from "../AppContext";
+import Wrapper from "../styles/HourlyCard";
 import { FaDroplet } from "react-icons/fa6";
 import { FaRegSnowflake } from "react-icons/fa";
-import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
-import Wrapper from "../styles/HourlyCard";
-import { useAppContext } from "../AppContext";
+import { IoIosArrowDown } from "react-icons/io";
 
-function HourlyCard({ hour, activeId, toggleCard }) {
+function HourlyCard({ hour, activeId, toggleCard, setActiveId, index }) {
+  const location = useLocation();
   const { units } = useAppContext();
   const id = hour.time_epoch;
+
+  useEffect(() => {
+    if (id === location?.state?.scrollTo) {
+      setActiveId(id);
+    }
+    if (!location.state?.scrollTo && index === 0) {
+      setActiveId(id);
+    }
+  }, []);
+
   let isCardOpen = id === activeId;
   const {
     time,
@@ -38,6 +51,9 @@ function HourlyCard({ hour, activeId, toggleCard }) {
     wetbulb_f,
     cloud,
   } = hour;
+  const tweleveHourClock = new Date(time).toLocaleTimeString("en-US", {
+    hour: "2-digit",
+  });
   const temp = units === "c" ? temp_c : temp_f;
   const feelsLike = units === "c" ? feelslike_c : feelslike_f;
   const windSpeed = units === "c" ? `${wind_kph}km/h` : `${wind_mph}mph`;
@@ -53,7 +69,7 @@ function HourlyCard({ hour, activeId, toggleCard }) {
     <Wrapper onClick={() => toggleCard(id)} id={id}>
       <section className="hour-summary">
         <div className="left-side">
-          <h4>{time.split(" ")[1].split(":")[0]}</h4>
+          <h5>{tweleveHourClock}</h5>
           <img src={condition.icon} alt="hour.condition.text" />
           <h2>
             {temp}
@@ -62,67 +78,78 @@ function HourlyCard({ hour, activeId, toggleCard }) {
           </h2>
         </div>
         <div className="right-side">
-          <h5 className="realfeel">
-            RealFeel{feelsLike}
+          <h4 className="realfeel">
+            RealFeel {feelsLike}
             <sup>&deg;</sup>
             <small>{units}</small>
-          </h5>
-          <div className="rain-button">
-            <div className="rain">
-              <FaDroplet />
-              <h5>{chance_of_rain}%</h5>
+          </h4>
+
+          <div className="rain-snow-button">
+            <div className="rain-snow">
+              <div className="rain">
+                <FaDroplet />
+                <h5>{chance_of_rain}%</h5>
+              </div>
               {chance_of_snow !== 0 && (
-                <div>
+                <div className="snow">
                   <FaRegSnowflake />
                   <h5>{chance_of_snow}%</h5>
                 </div>
               )}
             </div>
-            <button onClick={() => toggleCard(id)}>
-              {isCardOpen ? <IoIosArrowUp /> : <IoIosArrowDown />}
+            <button
+              className={isCardOpen ? "rotated" : ""}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleCard(id);
+              }}
+            >
+              <IoIosArrowDown />
             </button>
           </div>
         </div>
       </section>
       <h3 className="condition-text">{condition.text}</h3>
       <section className="table-top-data">
-        <div className="each-two-sells">
-          <div className="each-sell">
+        <div className="each-two-cells">
+          <div className="each-cell">
             <h4>
               RealFeel Shade<sup>TM</sup>
             </h4>
+
             <h4>
               {(feelsLike - 2).toFixed(1)}
               <sup>&deg;</sup>
               <small>{units}</small>
             </h4>
           </div>
-          <div className="each-sell">
+          <div className="each-cell">
             <h4>Wind</h4>
             <h4>
               {wind_dir} {windSpeed}
             </h4>
           </div>
         </div>
-        <div className="each-two-sells">
-          <div className={`each-sell ${!isCardOpen ? "last-one" : ""}`}>
+        <div className="each-two-cells">
+          <div className={`each-cell ${!isCardOpen ? "second-cell-one" : ""}`}>
             <h4>UV</h4>
             <h4>{uv}</h4>
           </div>
-          <div className={`each-sell ${!isCardOpen ? "last-one" : ""}`}>
+          <div className={`each-cell ${!isCardOpen ? "second-cell-two" : ""}`}>
             <h4>Wind Gusts</h4>
             <h4>{gust}</h4>
           </div>
         </div>
       </section>
-      {isCardOpen && (
-        <section className="accordion">
-          <div className="each-two-sells">
-            <div className="each-sell">
+
+      <section className={`accordion ${isCardOpen ? "open" : ""}`}>
+        <div className="accordion-inner">
+          <div className="each-two-cells">
+            <div className="each-cell">
               <h4>humidity</h4>
               <h4>{humidity}%</h4>
             </div>
-            <div className="each-sell">
+            <div className="each-cell">
               <h4>heat Index</h4>
               <h4>
                 {heatIndex}
@@ -131,8 +158,8 @@ function HourlyCard({ hour, activeId, toggleCard }) {
               </h4>
             </div>
           </div>
-          <div className="each-two-sells">
-            <div className="each-sell">
+          <div className="each-two-cells">
+            <div className="each-cell">
               <h4>dew point</h4>
               <h4>
                 {dewpoint}
@@ -140,27 +167,27 @@ function HourlyCard({ hour, activeId, toggleCard }) {
                 <small>{units}</small>
               </h4>
             </div>
-            <div className="each-sell">
+            <div className="each-cell">
               <h4>precipitation</h4>
               <h4>{precip}</h4>
             </div>
           </div>
-          <div className="each-two-sells">
-            <div className="each-sell">
+          <div className="each-two-cells">
+            <div className="each-cell">
               <h4>cloud cover</h4>
               <h4>{cloud}%</h4>
             </div>
-            <div className="each-sell">
+            <div className="each-cell">
               <h4>visibility</h4>
               <h4>{vis}</h4>
             </div>
           </div>
-          <div className="each-two-sells">
-            <div className="each-sell">
+          <div className="each-two-cells">
+            <div className="each-cell">
               <h4>pressure</h4>
               <h4>{pressure}</h4>
             </div>
-            <div className="each-sell">
+            <div className="each-cell">
               <h4>wet-bulb</h4>
               <h4>
                 {wetbulb}
@@ -169,8 +196,8 @@ function HourlyCard({ hour, activeId, toggleCard }) {
               </h4>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </Wrapper>
   );
 }

@@ -1,12 +1,11 @@
 import styled from "styled-components";
-const Wrapper = styled.div`
+const Wrapper = styled.section`
   border-bottom-left-radius: var(--borderRadius);
   border-bottom-right-radius: var(--borderRadius);
   background-color: white;
   box-shadow: var(--shadow-2);
   position: relative;
   left: 0;
-  /* margin-top: 3rem; */
   width: 100%;
 
   .place-info {
@@ -16,12 +15,13 @@ const Wrapper = styled.div`
       background-color: var(--grey-100);
     }
     h3 {
-      font-weight: 700;
-      color: var(--grey-600);
-      margin-bottom: 5px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: black;
     }
-    h4 {
-      margin-bottom: 0;
+    h5 {
+      color: var(--grey-600);
+      text-transform: capitalize;
     }
   }
   :last-child div {

@@ -2,7 +2,6 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import {
   Home,
   GeneralError,
-  SpecificError,
   LandingPage,
   WeatherPage,
   LocationsList,
@@ -20,11 +19,9 @@ function App() {
       path: "/",
       Component: Home,
       errorElement: <GeneralError />,
-      children: [
-        { index: true, Component: LandingPage },
-        { path: "locations-list", Component: LocationsList },
-      ],
+      children: [{ index: true, Component: LandingPage }],
     },
+    { path: "/locations-list", Component: LocationsList },
     {
       path: "/:country/:city/:lat/:lon",
       Component: EachLocationLayout,
@@ -38,7 +35,6 @@ function App() {
         {
           path: "hourly-weather-forecast",
           Component: HourlyForecast,
-          
         },
         {
           path: "weather-radar",

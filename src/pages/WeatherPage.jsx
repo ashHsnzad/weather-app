@@ -1,7 +1,7 @@
 import { useParams, useOutletContext, Link } from "react-router";
 import TodaySummary from "../components/TodaySummary";
 import CurrentWeather from "../components/CurrentWeather";
-import WrapperWeatherPage from "../styles/WeatherPage";
+import Wrapper from "../styles/WeatherPage";
 import Map from "../components/Map";
 import Carousel from "../components/Carousel";
 import DailyForecast from "../components/DailyForecast";
@@ -9,12 +9,10 @@ import Astro from "../components/Astro";
 import AirQualityBrief from "../components/AirQualityBrief";
 import AlertsHeader from "../components/AlertsHeader";
 
-
 function WeatherPage() {
   const { currentData } = useOutletContext();
   const { city, country, lat, lon } = useParams();
   
-
   console.log("Context data:", currentData);
   console.log("WeatherPage rendered");
 
@@ -25,22 +23,14 @@ function WeatherPage() {
     firstTwoDays = [...dayOne, ...dayTwo];
   }
 
-
-
-  // if (!currentData) {
-  //   return <WrapperWeatherPage>
-  //     <div>Weather Data Is Loading</div>
-  //   </WrapperWeatherPage>
-  // }
   const alerts = currentData.alerts?.alert;
   return (
-    <WrapperWeatherPage >
+    <Wrapper >
       {alerts.length > 0 && (
         <div className="alerts">
           <AlertsHeader alerts={alerts} />
         </div>
       )}
-      {/* <WeatherPageNavbar/> */}
       <TodaySummary data={currentData} />
       <CurrentWeather data={currentData.current} />
 
@@ -74,7 +64,7 @@ function WeatherPage() {
         date={currentData.forecast.forecastday[0].date}
       />
       <AirQualityBrief airQuality={currentData.current.air_quality} />
-    </WrapperWeatherPage>
+    </Wrapper>
   );
 }
 export default WeatherPage;

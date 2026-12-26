@@ -1,9 +1,10 @@
 import { MapContainer, TileLayer, useMapEvents, Marker } from "react-leaflet";
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useAppContext } from "../AppContext";
 import Wrapper from "../styles/Map";
+
 const openStreetMapCr = "https://www.openstreetmap.org/copyright";
 const rainViewerCr = "https://www.rainviewer.com/";
 const rainViewerUrl = `https://api.rainviewer.com/public/weather-maps.json`;
@@ -19,8 +20,10 @@ const MapClickHandler = ({ navigatesTo }) => {
 };
 
 function Map({ link }) {
+  const { lat, lon } = useParams();
+  const fallbackPosition = { lat: lat, lon: lon };
   const { locations } = useAppContext();
-  const position = locations[0];
+  const position = locations[0] || fallbackPosition;
   const positionArray = [position.lat, position.lon];
   // fetching the map
   const {
@@ -32,7 +35,6 @@ function Map({ link }) {
     queryKey: ["map"],
     queryFn: async () => {
       const results = await axios(rainViewerUrl);
-      console.log(results.data);
       return results.data;
     },
   });
@@ -43,9 +45,6 @@ function Map({ link }) {
     (radarUrl) => `${radarUrl}/256/{z}/{x}/{y}/2/1_1.png`,
   );
   const latestTileUrl = tileUrls?.at(-1);
-  console.log(latestTileUrl);
-
-  console.log(position);
 
   return (
     <Wrapper>

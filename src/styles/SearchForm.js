@@ -2,9 +2,9 @@ import styled from "styled-components";
 const Wrapper = styled.section`
   position: relative;
   width: 100%;
+
   form,
   .form-input {
-    width: 100%;
     min-width: 0;
   }
   .drop-down {
@@ -30,6 +30,7 @@ const Wrapper = styled.section`
     box-shadow: var(--shadow-2);
     h4 {
       margin-left: 0.7rem;
+      color: black;
     }
     &:hover {
       background-color: var(--grey-100);
@@ -43,7 +44,6 @@ const Wrapper = styled.section`
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
-  .auto-complete {
-  }
+
 `;
 export default Wrapper;

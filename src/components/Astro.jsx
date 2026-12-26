@@ -1,8 +1,7 @@
+import Wrapper from "../styles/Astro";
 import { MdSunny } from "react-icons/md";
-
 import { WiMoonAltWaningCrescent6 } from "react-icons/wi";
 
-import Wrapper from "../styles/Astro";
 function Astro({ astro, date }) {
   const sunSetTime = new Date(`${date} ${astro.sunset}`);
   const sunRiseTime = new Date(`${date} ${astro.sunrise}`);

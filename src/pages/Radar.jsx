@@ -1,5 +1,3 @@
-import CurrentWeather from "../components/CurrentWeather";
-import Carousel from "../components/Carousel";
 import {
   useOutletContext,
   useParams,
@@ -7,6 +5,8 @@ import {
   useLocation,
 } from "react-router";
 import { useEffect } from "react";
+import CurrentWeather from "../components/CurrentWeather";
+import Carousel from "../components/Carousel";
 import AlertsHeader from "../components/AlertsHeader";
 import Map from "../components/Map";
 import Wrapper from "../styles/Radar";
@@ -49,27 +49,19 @@ function Radar() {
         firstTwoDays={firstTwoDays}
         currentTime={currentData.location.localtime}
       />
-      <h4>Further ahead</h4>
-      <hr />
-      <NavLink
-        to={`${weatherPageUrl}/hourly-weather-forecast`}
-        className="further-ahead"
-      >
-        <div>
+      <div className="further-ahead">
+        <div className="title">
+          <h4>Further ahead</h4>
+        </div>
+        <NavLink to={`${weatherPageUrl}/hourly-weather-forecast`}>
           <h4>hourly</h4>
           <FiArrowRight />
-        </div>
-      </NavLink>
-      <hr />
-      <NavLink
-        to={`${weatherPageUrl}/3-day-weather-forecast`}
-        className="further-ahead"
-      >
-        <div>
+        </NavLink>
+        <NavLink to={`${weatherPageUrl}/3-day-weather-forecast`}>
           <h4>3-day</h4>
           <FiArrowRight />
-        </div>
-      </NavLink>
+        </NavLink>
+      </div>
     </Wrapper>
   );
 }

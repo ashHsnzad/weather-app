@@ -23,12 +23,13 @@ const Wrapper = styled.article`
     border-bottom-right-radius: var(--borderRadius);
     border-bottom-left-radius: var(--borderRadius);
     overflow: hidden;
+    box-shadow: var(--shadow-1);
   }
   .each-day {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    gap: 0.3rem;
     background-color: var(--white);
     width: 100%;
     padding: 0.3rem 1rem;
@@ -39,7 +40,7 @@ const Wrapper = styled.article`
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    width: 35%;
+    width: 40%;
     flex-shrink: 0;
     margin-right: 60px;
   }
@@ -78,17 +79,6 @@ const Wrapper = styled.article`
     }
   }
 
-  .low {
-    .degree {
-      small {
-        line-height: 0.3;
-        font-size: 10px;
-      }
-      sup {
-        line-height: 0.6;
-      }
-    }
-  }
   .day-night-rain {
     display: flex;
     justify-content: space-between;
@@ -156,6 +146,15 @@ const Wrapper = styled.article`
         width: 40px;
       }
     }
+    .high h2 {
+      font-size: 1.3rem;
+    }
+    .low h3 {
+      font-size: 1rem;
+      small {
+        display: none;
+      }
+    } 
   }
 `;
 export default Wrapper;

@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import Wrapper from "../styles/Autocomplete";
 import { useAppContext } from "../AppContext";
-import { nanoid } from "nanoid";
+import Wrapper from "../styles/Autocomplete";
+
 function Autocomplete({ fetchedPlaces }) {
-  const { locations, setLocations, ipData, setIpData } = useAppContext();
+  const { setLocations } = useAppContext();
 
   const handleClick = (locationData) =>
     setLocations((prev) => [locationData, ...prev]);
@@ -12,10 +12,9 @@ function Autocomplete({ fetchedPlaces }) {
   };
 
   return (
-    <Wrapper>
+    <Wrapper onMouseDown={handleMouseDown}>
       {fetchedPlaces?.map((place) => {
         const { id, lat, lon, name, region, country } = place;
-        console.log(place);
         return (
           <Link
             key={id}
@@ -28,16 +27,15 @@ function Autocomplete({ fetchedPlaces }) {
                 city: name,
                 region: region,
                 country: country,
-                id: nanoid(),
+                id: id,
               })
             }
-            onMouseDown={handleMouseDown}
           >
             <div className="place-info">
               <h3>{name}</h3>
-              <h4>
+              <h5>
                 {region}, {country}
-              </h4>
+              </h5>
             </div>
           </Link>
         );
