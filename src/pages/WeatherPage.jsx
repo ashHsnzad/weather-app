@@ -2,7 +2,7 @@ import { useParams, useOutletContext, Link } from "react-router";
 import TodaySummary from "../components/TodaySummary";
 import CurrentWeather from "../components/CurrentWeather";
 import Wrapper from "../styles/WeatherPage";
-import Map from "../components/Map";
+import MapComponent from "../components/MapComponent";
 import Carousel from "../components/Carousel";
 import DailyForecast from "../components/DailyForecast";
 import Astro from "../components/Astro";
@@ -12,7 +12,7 @@ import AlertsHeader from "../components/AlertsHeader";
 function WeatherPage() {
   const { currentData } = useOutletContext();
   const { city, country, lat, lon } = useParams();
-  
+
   console.log("Context data:", currentData);
   console.log("WeatherPage rendered");
 
@@ -25,7 +25,7 @@ function WeatherPage() {
 
   const alerts = currentData.alerts?.alert;
   return (
-    <Wrapper >
+    <Wrapper>
       {alerts.length > 0 && (
         <div className="alerts">
           <AlertsHeader alerts={alerts} />
@@ -44,7 +44,7 @@ function WeatherPage() {
           </Link>
         </div>
 
-        <Map
+        <MapComponent
           link={`/${country}/${city}/${lat}/${lon}/weather-radar`}
           state={{ scrollTo: "radar" }}
         />

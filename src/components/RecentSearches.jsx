@@ -2,21 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import axios from "axios";
 import { useAppContext } from "../AppContext";
+import { reOrder } from "../helpers/helpers";
 import Wrapper from "../styles/RecentSearches";
-import { nanoid } from "nanoid";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 function RecentSearches() {
-  const { locations, setLocations, units } = useAppContext();
-  const uniqueLocations = locations.filter(
-    (location, index, arr) =>
-      arr.findIndex(
-        (loc) =>
-          String(loc.lat).split(".")[0] ===
-            String(location.lat).split(".")[0] &&
-          String(loc.lon).split(".")[0] === String(location.lon).split(".")[0],
-      ) === index,
-  );
+  const { setLocations, units, uniqueLocations } = useAppContext();
 
   let lastFiveSearches = uniqueLocations.slice(0, 5);
 
@@ -36,10 +27,14 @@ function RecentSearches() {
     staleTime: 20 * 60 * 1000,
   });
 
-  const handleClick = (locationData) =>
-    setLocations((prev) => [locationData, ...prev]);
-  const handleMouseDown = (e) => {
-    e.preventDefault();
+  const handleClick = (locationData) => {
+    const index = uniqueLocations.findIndex(
+      (loc) =>
+        loc.city?.toLowerCase() === locationData?.city?.toLowerCase() &&
+        loc.region?.toLowerCase() === locationData?.region?.toLowerCase() &&
+        loc.country?.toLowerCase() === locationData?.country?.toLowerCase(),
+    );
+    if (index > 0) setLocations(reOrder(index, 0, uniqueLocations));
   };
 
   return (
@@ -48,13 +43,12 @@ function RecentSearches() {
         <h5>Recent</h5>
       </div>
       {data?.map((searched) => {
-        const { localtime_epoch, name, country, region, lat, lon } =
-          searched.location;
+        const { name, country, region, lat, lon } = searched.location;
         const { icon, text } = searched.current.condition;
         const { temp_c, temp_f } = searched.current;
         return (
           <Link
-            to={`/${country}/${name}/${lat}/${lon}`}
+            to={`/${encodeURIComponent(country)}/${encodeURIComponent(name)}/${lat}/${lon}`}
             onClick={() =>
               handleClick({
                 lat: lat,
@@ -62,17 +56,17 @@ function RecentSearches() {
                 city: name,
                 region: region,
                 country: country,
-                id: nanoid(),
               })
             }
+            onMouseDown={(e) => e.preventDefault()}
             key={`${lat}-${lon}`}
-            onMouseDown={handleMouseDown}
           >
             <div className="recent-search">
               <div className="location">
                 <h3>{name}</h3>
                 <h5>
-                  {region}, {country}
+                  {region ? `${region}, ` : ""}
+                  {country}
                 </h5>
               </div>
               <div className="icon-temp">

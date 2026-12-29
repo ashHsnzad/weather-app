@@ -10,7 +10,7 @@ import SearchQueryHook from "../SearchQueryHook.jsx";
 const url = `https://api.weatherapi.com/v1/ip.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
 function SearchForm() {
-    const { searchQuery, setSearchQuery, queryData, queryErrorMessage } =
+  const { searchQuery, setSearchQuery, queryData, queryErrorMessage } =
     SearchQueryHook();
   const {
     data,
@@ -22,7 +22,6 @@ function SearchForm() {
     queryFn: async () => {
       const result = await axios(`${url}&q=auto:ip`);
       const data = result.data;
-      
       return data;
     },
     staleTime: 5 * 60 * 1000,
@@ -33,10 +32,14 @@ function SearchForm() {
     city: ipCity,
     lat: ipLat,
     lon: ipLon,
+    region: ipRegion,
   } = data || {};
 
   const index = locations.findIndex(
-    (loc) => loc.lat === ipLat && loc.lon === ipLon,
+    (loc) =>
+      loc.city?.toLowerCase() === ipCity?.toLowerCase() &&
+      loc.region?.toLowerCase() === ipRegion?.toLowerCase() &&
+      loc.country?.toLowerCase() === ipCountry?.toLowerCase(),
   );
 
   const reOrder = (fromIndex, toIndex, arr) => {
@@ -48,6 +51,7 @@ function SearchForm() {
 
   const handleMouseDown = (e) => {
     e.preventDefault();
+    if (index > 0)
     reOrder(index, 0, locations);
   };
 
@@ -59,10 +63,10 @@ function SearchForm() {
   };
   const navigate = useNavigate();
   const search = (formData) => {
-    const searchTerm = formData.get("search");
-    if (searchTerm.length > 1) {
+    const searchTerm = (formData.get("search") ?? "").toString().trim();
+    if (searchTerm.length > 0) {
       setSearchQuery(searchTerm);
-      navigate(`/locations-list?q=${searchTerm}`);
+      navigate(`/locations-list?q=${encodeURIComponent(searchTerm)}`);
     } else return null;
   };
 
@@ -86,7 +90,7 @@ function SearchForm() {
       <section className="drop-down">
         {inputFocused && (
           <Link
-            to={`/${ipCountry}/${ipCity}/${ipLat}/${ipLon}`}
+            to={`/${encodeURIComponent(ipCountry)}/${encodeURIComponent(ipCity)}/${ipLat}/${ipLon}`}
             onMouseDown={handleMouseDown}
           >
             <div
@@ -102,7 +106,7 @@ function SearchForm() {
           </div>
         )}
         {queryData?.length > 0 && inputFocused && (
-          <Autocomplete fetchedPlaces={queryData} className="auto-complete" />
+          <Autocomplete fetchedPlaces={queryData} />
         )}
       </section>
     </Wrapper>

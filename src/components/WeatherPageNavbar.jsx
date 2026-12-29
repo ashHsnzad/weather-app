@@ -45,7 +45,7 @@ function WeatherPageNavbar({ showReports = true }) {
 
   const weatherPageUrl =
     finalCountry && finalCity && finalLat != null && finalLon != null
-      ? `/${finalCountry}/${finalCity}/${finalLat}/${finalLon}`
+      ? `/${encodeURIComponent(finalCountry)}/${encodeURIComponent(finalCity)}/${finalLat}/${finalLon}`
       : null;
   return (
     <>

@@ -12,7 +12,11 @@ const Wrapper = styled.main`
     padding-bottom: 1.2rem;
     border-bottom: 1px solid var(--grey-300);
   }
-  .locations {
+  .loader {
+    margin-top: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .each-location {
@@ -31,6 +35,7 @@ const Wrapper = styled.main`
     flex-direction: column;
     justify-content: left;
     align-items: center;
+    margin-top: 2rem;
     h2,
     h3 {
       font-weight: 700;

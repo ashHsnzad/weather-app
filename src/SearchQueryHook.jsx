@@ -15,12 +15,12 @@ function SearchQueryHook() {
     isPending,
     isSuccess,
   } = useQuery({
-    queryKey: ["searches", debouncedQuery],
+    queryKey: ["searches", debouncedQuery.trim()],
     queryFn: async () => {
       const results = await axios(`${queryUrl}&q=${debouncedQuery}`);
       return results.data;
     },
-    enabled: debouncedQuery.length > 1,
+    enabled: debouncedQuery.trim().length > 0,
     staleTime: 20 * 60 * 1000,
   });
   useEffect(() => {

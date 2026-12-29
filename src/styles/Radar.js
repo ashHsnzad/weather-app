@@ -6,6 +6,12 @@ const Wrapper = styled.article`
   margin: 1rem auto;
   justify-content: center;
   /* min-height: 100vh; */
+  .alerts {
+    border-radius: var(--borderRadius);
+    overflow: hidden;
+    width: 100%;
+    box-shadow: var(--shadow-1);
+  }
   .map-container {
     width: var(--fixed-width);
     max-width: 90vw;

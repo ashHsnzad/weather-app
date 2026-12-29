@@ -7,11 +7,10 @@ const Wrapper = styled.article`
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+
   .alerts {
     border-radius: var(--borderRadius);
     overflow: hidden;
-    width: 100%;
-    box-shadow: var(--shadow-1);
   }
   .map-container {
     width: var(--fixed-width);

@@ -2,9 +2,9 @@ import { VscWarning } from "react-icons/vsc";
 import Wrapper from "../styles/AlertsHeader";
 function AlertsHeader({ alerts }) {
   return (
-    <Wrapper>
+    <Wrapper className="alerts">
       {alerts.length && (
-        <div className="alerts">
+        <div className="alerts-content">
           <div className="alert-numbers">
             <VscWarning />
             <span>{alerts.length}</span>

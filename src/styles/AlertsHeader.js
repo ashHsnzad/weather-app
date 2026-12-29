@@ -1,8 +1,11 @@
 import styled from "styled-components";
-const Wrapper = styled.main`
-  width: var(--fixed-width);
-  max-width: 90vw;
-  .alerts {
+const Wrapper = styled.section`
+  &.alerts {
+    width: var(--fixed-width);
+    max-width: 90vw;
+    margin-bottom: 1.2rem;
+  }
+  .alerts-content {
     background-color: #bd1c11;
     color: white;
     padding: 0.7rem;
@@ -26,7 +29,6 @@ const Wrapper = styled.main`
     h4 {
       border-left: 1px solid white;
       padding-left: 1rem;
-      
     }
   }
 `;

@@ -13,9 +13,10 @@ export const AppContextProvider = (props) => {
   const [units, setUnits] = useState("c");
   const [ipData, setIpData] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("ip")) ?? [];
+      return JSON.parse(localStorage.getItem("ip")) ?? null;
     } catch (error) {
-      return [];
+      console.log(error);
+      return null;
     }
   });
 
@@ -41,36 +42,41 @@ export const AppContextProvider = (props) => {
   });
 
   useEffect(() => {
-    if (data) {
-      setIpData(data);
+    if (!data) return;
+    setIpData(data);
+    try {
+      localStorage.setItem("ip", JSON.stringify(data));
+    } catch (error) {
+      console.log("failed to save ip to localStorage", error);
     }
-  }, [data?.ip]);
-
-  useEffect(() => {
-    localStorage.setItem("ip", JSON.stringify(data));
   }, [data?.ip]);
 
   // grabbing the ip when it changes and for the first time
+  console.log(data);
   useEffect(() => {
-    if (
-      data &&
-      !locations.some(
-        ({ city, region }) => city === data.city && region === data.region,
-      )
-    ) {
-      setLocations((prev) => [
-        ...prev,
-        {
-          lat: data.lat,
-          lon: data.lon,
-          city: data.city,
-          region: data.region,
-          country: data.country_name,
-          id: nanoid(),
-        },
-      ]);
-    }
-  }, [data?.region]);
+    if (data)
+      try {
+        setLocations((prev) => {
+          const exists = prev.some(
+            (loc) => loc.city === data.city && loc.region === data.region,
+          );
+          if (exists) return prev;
+          return [
+            {
+              lat: data.lat,
+              lon: data.lon,
+              city: data.city,
+              region: data.region,
+              country: data.country_name,
+              id: data.geoname_id,
+            },
+            ...prev,
+          ];
+        });
+      } catch (error) {
+        console.log(error);
+      }
+  }, [data?.region, data?.city]);
 
   //setting the local storage
 
@@ -93,6 +99,17 @@ export const AppContextProvider = (props) => {
   const ipErrorMessage =
     ipError?.response?.data?.error?.message || "something went wrong";
 
+  console.log(locations);
+  const uniqueLocations = locations.filter(
+    (location, index, arr) =>
+      arr.findIndex(
+        (loc) =>
+          loc.city?.toLowerCase() === location.city?.toLowerCase() &&
+          loc.region?.toLowerCase() === location.region?.toLowerCase() &&
+          loc.country?.toLowerCase() === location.country?.toLowerCase(),
+      ) === index,
+  );
+
   return (
     <AppContext.Provider
       value={{
@@ -109,6 +126,7 @@ export const AppContextProvider = (props) => {
         ipErrorMessage,
         units,
         setUnits,
+        uniqueLocations
       }}
     >
       {props.children}

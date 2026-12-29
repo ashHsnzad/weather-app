@@ -7,6 +7,7 @@ function WeatherCart({
   currTempC,
   currTempF,
   country,
+  region,
   city,
   feelsLikeC,
   feelsLikeF,
@@ -15,12 +16,6 @@ function WeatherCart({
 }) {
   const { locations, setLocations, units } = useAppContext();
 
-  const index = locations.findIndex(
-    (loc) =>
-      String(loc.lat).split(".")[0] === String(lat).split(".")[0] &&
-      String(loc.lon).split(".")[0] === String(lon).split(".")[0],
-  );
-
   const reOrder = (fromIndex, toIndex, arr) => {
     const newArr = [...arr];
     const [clicked] = newArr.splice(fromIndex, 1);
@@ -28,14 +23,21 @@ function WeatherCart({
     setLocations(newArr);
   };
 
+  const handleClick = () => {
+    const index = locations.findIndex(
+      (loc) =>
+        loc.city?.toLowerCase() === city?.toLowerCase() &&
+        loc.region?.toLowerCase() === region?.toLowerCase() &&
+        loc.country?.toLowerCase() === country?.toLowerCase(),
+    );
+    if (index > 0) reOrder(index, 0, locations);
+  };
+
   const currTemp = units === "c" ? currTempC : currTempF;
   const feelsLike = units === "c" ? feelsLikeC : feelsLikeF;
   return (
     <Wrapper>
-      <Link
-        to={`/${country}/${city}/${lat}/${lon}`}
-        onClick={() => reOrder(index, 0, locations)}
-      >
+      <Link to={`/${encodeURIComponent(country)}/${encodeURIComponent(city)}/${lat}/${lon}`} onClick={handleClick}>
         <div className="weather-cart">
           <h3>{city}</h3>
           <p>{country}</p>

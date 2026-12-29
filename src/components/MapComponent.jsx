@@ -1,7 +1,14 @@
-import { MapContainer, TileLayer, useMapEvents, Marker } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  useMapEvents,
+  Marker,
+  useMap,
+} from "react-leaflet";
 import { useNavigate, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { useEffect } from "react";
 import { useAppContext } from "../AppContext";
 import Wrapper from "../styles/Map";
 
@@ -19,12 +26,23 @@ const MapClickHandler = ({ navigatesTo }) => {
   return null;
 };
 
-function Map({ link }) {
+const CenterMap = ({ lat, lon }) => {
+  const map = useMap();
+  useEffect(() => {
+    map.setView([lat, lon]);
+  }, [lat, lon, map]);
+  return null;
+};
+
+function MapComponent({ link }) {
   const { lat, lon } = useParams();
-  const fallbackPosition = { lat: lat, lon: lon };
   const { locations } = useAppContext();
-  const position = locations[0] || fallbackPosition;
-  const positionArray = [position.lat, position.lon];
+  const hasRouteCoords = lat != null && lon != null;
+
+  const position = hasRouteCoords
+    ? { lat: Number(lat), lon: Number(lon) }
+    : locations[0];
+
   // fetching the map
   const {
     isPending: mapPending,
@@ -38,6 +56,8 @@ function Map({ link }) {
       return results.data;
     },
   });
+  if (!position) return null;
+  const positionArray = [Number(position.lat), Number(position.lon)];
 
   const frames = mapData?.radar?.past;
   const radarUrls = frames?.map((frame) => mapData?.host + frame?.path);
@@ -56,6 +76,7 @@ function Map({ link }) {
         style={{ width: "100%", height: "100%" }}
         className="leaflet-container"
       >
+        <CenterMap lat={positionArray[0]} lon={positionArray[1]} />
         <TileLayer
           attribution={`&copy; <a href=${openStreetMapCr}>OpenStreetMap</a> contributors`}
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -76,17 +97,4 @@ function Map({ link }) {
     </Wrapper>
   );
 }
-export default Map;
-{
-  /* for animating the radar frames later */
-}
-{
-  /* {mapData?.radar?.past?.length > 0 &&
-        tileUrls?.map((tileUrl) => (
-          <TileLayer
-            attribution={`&copy; <a href=${rainViewerCr}>RainViewer</a>`}
-            url={tileUrl}
-            key={tileUrl}
-          ></TileLayer>
-        ))} */
-}
+export default MapComponent;

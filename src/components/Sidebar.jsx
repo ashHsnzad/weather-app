@@ -14,7 +14,7 @@ function Sidebar() {
   }, [key, setIsSidebarOpen]);
 
   const currentPlace = locations?.[0];
-  const weatherPageUrl = `/${currentPlace?.country}/${currentPlace?.city}/${currentPlace?.lat}/${currentPlace?.lon}`;
+  const weatherPageUrl = `/${encodeURIComponent(currentPlace?.country)}/${encodeURIComponent(currentPlace?.city)}/${currentPlace?.lat}/${currentPlace?.lon}`;
   return (
     <Wrapper className={isSidebarOpen ? "sidebar show-sidebar" : "sidebar"}>
       <section className="sidebar-container">

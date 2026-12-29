@@ -4,26 +4,16 @@ import { Link } from "react-router";
 import { useAppContext } from "../AppContext";
 import SearchForm from "../components/SearchForm";
 import WeatherCart from "../components/WeatherCart";
-import Map from "../components/Map";
+import Map from "../components/MapComponent";
 import Wrapper from "../styles/LandingPage";
 import { HiArrowRight } from "react-icons/hi2";
 import { FadeLoader } from "react-spinners";
 import bug from "../assets/bug2.svg";
-import { nanoid } from "nanoid";
 
 const url = `https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHERAPI_KEY}`;
 
 function LandingPage() {
-  const { locations, ipIsPending, ipIsError } = useAppContext();
-  const uniqueLocations = locations.filter(
-    (location, index, arr) =>
-      arr.findIndex(
-        (loc) =>
-          String(loc.lat).split(".")[0] ===
-            String(location.lat).split(".")[0] &&
-          String(loc.lon).split(".")[0] === String(location.lon).split(".")[0],
-      ) === index,
-  );
+  const { uniqueLocations, ipIsPending, ipIsError } = useAppContext();
 
   let lastThreeLocations = uniqueLocations.slice(0, 3);
 
@@ -62,6 +52,8 @@ function LandingPage() {
   const weatherErrorMessage =
     weatherError?.response?.data?.error?.message || "something went wrong";
   if (weatherPending || ipIsPending) {
+    console.log(ipIsPending);
+    console.log(weatherPending);
     return (
       <Wrapper id="landingPage">
         <SearchForm />
@@ -73,7 +65,18 @@ function LandingPage() {
       </Wrapper>
     );
   }
-  if (weatherIsError) {
+  if (ipIsError && uniqueLocations.length === 0) {
+    return (
+      <Wrapper id="landingPage">
+        <SearchForm />
+        <section className="error">
+          <h3>We Couldn't grab your location</h3>
+          <h4>Please search for a region</h4>
+        </section>
+      </Wrapper>
+    );
+  }
+  if (weatherIsError || ipIsError) {
     return (
       <Wrapper id="landingPage">
         <SearchForm />
@@ -86,18 +89,7 @@ function LandingPage() {
     );
   }
 
-  if (ipIsError && locations.length === 0) {
-    return (
-      <Wrapper id="landingPage">
-        <SearchForm />
-        <section className="error">
-          <h3>We Couldn't grab your location</h3>
-          <h4>Please search for a region</h4>
-        </section>
-      </Wrapper>
-    );
-  }
-  const { country, city, lat, lon } = locations[0];
+  const { country, city, lat, lon } = uniqueLocations[0] || {};
   return (
     <Wrapper id="landingPage">
       <SearchForm />
@@ -107,7 +99,7 @@ function LandingPage() {
           {weatherData.map((data, i) => {
             const { condition, temp_c, temp_f, feelslike_c, feelslike_f } =
               data.current;
-            const { country, name, localtime_epoch } = data.location;
+            const { country, name, region, localtime_epoch } = data.location;
             return (
               <WeatherCart
                 icon={condition.icon}
@@ -115,6 +107,7 @@ function LandingPage() {
                 currTempC={temp_c}
                 currTempF={temp_f}
                 country={country}
+                region={region}
                 city={name}
                 feelsLikeC={feelslike_c}
                 feelsLikeF={feelslike_f}

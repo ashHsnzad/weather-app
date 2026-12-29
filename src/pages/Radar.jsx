@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import CurrentWeather from "../components/CurrentWeather";
 import Carousel from "../components/Carousel";
 import AlertsHeader from "../components/AlertsHeader";
-import Map from "../components/Map";
+import MapComponent from "../components/MapComponent";
 import Wrapper from "../styles/Radar";
 import { FiArrowRight } from "react-icons/fi";
 
@@ -41,7 +41,7 @@ function Radar() {
           <h4>{city.toUpperCase()} WEATHER RADAR</h4>
         </div>
         <div className="map">
-          <Map />
+          <MapComponent />
         </div>
       </section>
       <CurrentWeather data={currentData.current} />
